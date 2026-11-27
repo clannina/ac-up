@@ -22,6 +22,7 @@ import AcPepeRespiri from "./pages/acpepe/AcPepeRespiri.jsx";
 import AcPepeTerapie from "./pages/acpepe/AcPepeTerapie.jsx";
 import AcPepeScadenze from "./pages/acpepe/AcPepeScadenze.jsx";
 import AcPepeReferti from "./pages/acpepe/AcPepeReferti.jsx";
+import AcPepeArubaPreview from "./pages/acpepe/AcPepeArubaPreview.jsx";
 export default function App() {
   return (
     <Routes>
@@ -49,6 +50,9 @@ export default function App() {
         <Route path="ac-pepe/terapie" element={<AcPepeTerapie />} />
         <Route path="ac-pepe/scadenze" element={<AcPepeScadenze />} />
         <Route path="ac-pepe/referti" element={<AcPepeReferti />} />
+        {import.meta.env.VITE_AC_PEPE_ARUBA_PREVIEW === "1" && (
+          <Route path="ac-pepe/anteprima-aruba" element={<AcPepeArubaPreview />} />
+        )}
       </Route>
     </Routes>
   );
