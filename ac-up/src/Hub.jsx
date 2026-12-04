@@ -7,7 +7,7 @@ import { PROPRIETARIO_ID } from "./lib/ownership.js";
 // Card di lancio per ogni app dell'hub.
 function AppCard({ to, title, subtitle, app }) {
   const inverted = app === "sapora" || app === "pepe";
-  const cardInk = app === "pepe" ? "#fff" : "#000";
+  const cardInk = app === "pepe" ? appBrands.pepe.action : "#000";
   return (
     <Link
       to={to}

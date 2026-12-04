@@ -54,9 +54,7 @@ body {
 }
 
 .pepe {
-  --duotone-filled-ink: #fff;
   --duotone-text: #fff;
-  --duotone-surface: color-mix(in srgb, var(--duotone-accent) 94%, white);
 }
 
 :is(.sapora, .pepe) .sapora-ambient { display: none; }
@@ -104,9 +102,4 @@ body {
 
 .pepe :is(.sapora-primary, .pepe-primary, button.bg-white, button[aria-pressed="true"], nav a[aria-current="page"]) {
   font-weight: 700;
-  text-shadow: 0 1px 2px color-mix(in srgb, var(--duotone-accent) 45%, transparent);
-}
-
-.pepe nav > div {
-  background: var(--duotone-ink) !important;
 }
