@@ -102,5 +102,5 @@ body {
 
 .pepe :is(.sapora-primary, .pepe-primary, button.bg-white, button[aria-pressed="true"], nav a[aria-current="page"]) {
   font-weight: 700;
-  text-shadow: 0 1px 2px rgb(26 0 51 / 45%);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--duotone-ink) 45%, transparent);
 }

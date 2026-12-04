@@ -20,8 +20,8 @@ export const appBrands = {
   },
   "pepe": {
     "color": "#FF4500",
-    "action": "#1A0033",
-    "backdrop": "#1A0033",
+    "action": "#003153",
+    "backdrop": "#003153",
     "shapes": [
       "circle(14% at 21% 33%)",
       "circle(15% at 50% 20%)",
