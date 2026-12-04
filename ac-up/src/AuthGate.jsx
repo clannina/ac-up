@@ -22,29 +22,42 @@ export default function AuthGate() {
 
     const manifest = document.querySelector('link[rel="manifest"]');
     const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const originalThemeColor = themeColor?.getAttribute("content");
     const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
     document.title = "AC Sapora";
+    themeColor?.setAttribute("content", appBrands.sapora.action);
     manifest?.setAttribute("href", "/sapora.webmanifest");
     appleIcon?.setAttribute("href", "/icons/ac-up-apple-touch-icon.png");
     appleTitle?.setAttribute("content", "AC Sapora");
 
     return () => {
       document.title = "AC Hub";
+      if (originalThemeColor) themeColor?.setAttribute("content", originalThemeColor);
       manifest?.setAttribute("href", "/manifest.json");
       appleIcon?.setAttribute("href", "/icons/ac-hub-apple-touch-icon.png");
       appleTitle?.setAttribute("content", "AC Hub");
     };
   }, [isAcUp]);
 
+  const app = isAcUp ? "sapora" : isCoppia ? "coppia" : isAcHome ? "home" : "pepe";
+  const { color, action, gradient, backdrop } = appBrands[app];
+  const theme = {
+    "--app-primary": action,
+    "--app-accent": gradient ?? color,
+    "--app-background": backdrop ?? `linear-gradient(145deg, color-mix(in srgb, ${action} 85%, ${color}), color-mix(in srgb, ${action} 70%, #171022))`,
+    background: "var(--app-background)",
+  };
+
   if (session === undefined && !authError) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: T.paper, color: T.stone }}>
+      <div className="min-h-screen flex items-center justify-center" style={isAcUp ? { ...theme, color } : { background: T.paper, color: T.stone }}>
         Caricamento...
       </div>
     );
   }
   if (!session) {
-    return <Login />;
+    return isAcUp ? <div className="sapora" style={theme}><Login sapora /></div> : <Login />;
   }
   // AC Sapora e AC Home restano riservati al proprietario: chiunque altro
   // (es. una persona con cui condividi solo AcPepe) viene rimandato lì.
@@ -53,15 +66,8 @@ export default function AuthGate() {
   if ((isAcUp || (isAcHome && !isCoppia)) && !isProprietario) {
     return <Navigate to="/ac-pepe" replace />;
   }
-  const app = isAcUp ? "sapora" : isCoppia ? "coppia" : isAcHome ? "home" : "pepe";
-  const { color, action, gradient, backdrop } = appBrands[app];
   return (
-    <div className={`min-h-screen ${isAcUp ? "pb-20" : ""}`} style={{
-      "--app-primary": action,
-      "--app-accent": gradient ?? color,
-      "--app-background": backdrop ?? `linear-gradient(145deg, color-mix(in srgb, ${action} 85%, ${color}), color-mix(in srgb, ${action} 70%, #171022))`,
-      background: "var(--app-background)",
-    }}>
+    <div className={isAcUp ? "sapora min-h-screen pb-20" : "min-h-screen"} style={theme}>
       <Outlet />
       {isAcUp && <NavBar />}
       {isAcHome && isProprietario && <AcHomeNavBar />}

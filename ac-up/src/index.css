@@ -34,3 +34,58 @@ body {
   justify-content: center;
   background: conic-gradient(#5C8A63 calc(var(--pct) * 1%), #ECEEDF 0);
 }
+
+/* AC Sapora uses its own palette, including on the shared sign-in screen. */
+.sapora {
+  --sapora-ink: var(--app-background);
+  --sapora-lime: var(--app-accent);
+  --sapora-surface: color-mix(in srgb, var(--sapora-ink) 90%, white);
+  --sapora-stroke: color-mix(in srgb, var(--sapora-ink) 76%, white);
+  --sapora-text: #f3efff;
+  --sapora-control-ink: var(--sapora-lime);
+  color: var(--sapora-text);
+  color-scheme: dark;
+}
+
+.sapora .sapora-ambient { display: none; }
+
+.sapora :is(h1, h2, h3, h4, h5, h6, .lucide) {
+  color: var(--sapora-control-ink) !important;
+}
+
+.sapora :is(button, [role="button"], nav a) {
+  color: var(--sapora-control-ink) !important;
+}
+
+.sapora :is(.sapora-primary, button.bg-white, button[aria-pressed="true"], nav a[aria-current="page"]) {
+  --sapora-control-ink: var(--sapora-ink);
+  background: var(--sapora-lime) !important;
+  border-color: var(--sapora-lime) !important;
+}
+
+.sapora :is(.sapora-primary, button.bg-white):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--sapora-lime) 88%, white) !important;
+}
+
+.sapora .sapora-header .app-brand-mark { background: var(--sapora-ink) !important; }
+.sapora .sapora-header .app-brand-shape { background: var(--sapora-lime) !important; }
+
+.sapora nav > div {
+  background: var(--sapora-surface) !important;
+  border-color: var(--sapora-stroke) !important;
+}
+
+.sapora :is(input:not([type="checkbox"]), select, textarea) {
+  background: var(--sapora-surface) !important;
+  border-color: var(--sapora-stroke) !important;
+  color: var(--sapora-text) !important;
+}
+
+.sapora input[type="checkbox"] { accent-color: var(--sapora-lime); }
+.sapora :focus-visible { outline: 2px solid var(--sapora-lime); outline-offset: 3px; }
+
+.sapora :is(div.rounded-xl, div.rounded-full, div.rounded-\[28px\], span.rounded-full).bg-white {
+  background: var(--sapora-surface);
+  color: var(--sapora-text) !important;
+}
+.sapora .kcal-ring { background: conic-gradient(var(--sapora-lime) calc(var(--pct) * 1%), var(--sapora-stroke) 0); }

@@ -4,7 +4,7 @@ import AcUpHeader from "./AcUpHeader.jsx";
 /** Macchie di colore sfocate per dare profondità allo sfondo. */
 export function PageBackground() {
   return (
-    <div className="pointer-events-none fixed inset-0 -z-0">
+    <div className="sapora-ambient pointer-events-none fixed inset-0 -z-0">
       <div className="absolute -top-20 -right-16 w-80 h-80 rounded-full blur-3xl opacity-[.16]" style={{ background: "var(--app-accent)" }} />
       <div className="absolute top-1/2 -left-24 w-96 h-96 rounded-full blur-3xl opacity-[.11]" style={{ background: "var(--app-accent)" }} />
       <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-[.12]" style={{ background: "var(--app-accent)" }} />
@@ -63,15 +63,15 @@ export function Ring({ value, max, size = 92, stroke = 8, icon: Icon, label, sub
     <div className="flex flex-col items-center gap-2.5">
       <div
         className="rounded-full flex items-center justify-center"
-        style={{ width: size, height: size, background: `conic-gradient(#FFFFFF ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg)` }}
+        style={{ width: size, height: size, background: `conic-gradient(var(--sapora-lime, #fff) ${pct * 3.6}deg, rgba(255,255,255,0.22) 0deg)` }}
       >
         <div
           className="rounded-full bg-white flex flex-col items-center justify-center"
           style={{ width: size - stroke * 2, height: size - stroke * 2 }}
         >
           {Icon && <Icon size={15} style={{ color: T.forest }} strokeWidth={2} />}
-          <span className="font-mono-num text-sm font-bold mt-0.5" style={{ color: T.ink }}>{value}</span>
-          {sub && <span className="text-[9px]" style={{ color: T.stone }}>{sub}</span>}
+          <span className="font-mono-num text-sm font-bold mt-0.5" style={{ color: `var(--sapora-text, ${T.ink})` }}>{value}</span>
+          {sub && <span className="text-[9px]" style={{ color: `var(--sapora-text, ${T.stone})` }}>{sub}</span>}
         </div>
       </div>
       <span className="text-xs font-medium text-white/80">{label}</span>
@@ -83,7 +83,7 @@ export function Ring({ value, max, size = 92, stroke = 8, icon: Icon, label, sub
 export function PrimaryButton({ children, className = "", as: Tag = "button", ...props }) {
   return (
     <Tag
-      className={`rounded-xl px-6 py-3 font-semibold bg-white transition hover:bg-white/90 ${className}`}
+      className={`sapora-primary rounded-xl px-6 py-3 font-semibold bg-white transition hover:bg-white/90 ${className}`}
       style={{ color: T.forest }}
       {...props}
     >

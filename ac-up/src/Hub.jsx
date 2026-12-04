@@ -1,4 +1,4 @@
-import AppMark from "./components/AppMark.jsx";
+import AppMark, { appBrands } from "./components/AppMark.jsx";
 import { Link } from "react-router-dom";
 import { GLASS } from "./lib/theme";
 import { useAuth } from "./lib/AuthContext.jsx";
@@ -9,10 +9,11 @@ function AppCard({ to, title, subtitle, app }) {
   return (
     <Link
       to={to}
+      style={app === "sapora" ? { background: appBrands.sapora.color } : undefined}
       className={`${GLASS} group relative flex flex-col justify-between p-4 rounded-3xl transition-transform duration-200 hover:-translate-y-1 active:scale-[0.98]`}
     >
       <div className="flex items-start justify-between">
-        <AppMark app={app} size={64} />
+        <AppMark app={app} size={64} inverted={app === "sapora"} />
         <span className="flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-black opacity-80 group-hover:opacity-100 transition-opacity">
           Apri
           <span className="text-lg font-bold">→</span>

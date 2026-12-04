@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
 import { T, GLASS, PAGE_GRADIENT } from "../lib/theme";
 import { PrimaryButton, PageBackground } from "../components/ui";
+import AppMark from "../components/AppMark.jsx";
 import { useAuth } from "../lib/AuthContext";
 
-export default function Login() {
+export default function Login({ sapora = false }) {
   const { signIn, signUp } = useAuth();
   const [mode, setMode] = useState("signin");
   const [email, setEmail] = useState("");
@@ -40,11 +41,18 @@ export default function Login() {
       <PageBackground />
 
       <div className={`${GLASS} rounded-[28px] p-8 w-full max-w-sm relative`}>
-        <img
-          src="/icons/ac-hub-full-logo-transparent.png"
-          alt="AC Hub"
-          className="w-16 mx-auto mb-4"
-        />
+        {sapora ? (
+          <div className="mb-4 flex flex-col items-center gap-2">
+            <AppMark app="sapora" size={48} />
+            <h1 className="font-display text-2xl">AC Sapora</h1>
+          </div>
+        ) : (
+          <img
+            src="/icons/ac-hub-full-logo-transparent.png"
+            alt="AC Hub"
+            className="w-16 mx-auto mb-4"
+          />
+        )}
         <p className="text-sm mb-7 text-white/70 text-center">
           {mode === "signin" ? "Accedi per continuare." : "Crea il tuo account."}
         </p>

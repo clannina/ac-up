@@ -1,9 +1,8 @@
 export const appBrands = {
   "sapora": {
-    "color": "#A8FF00",
-    "action": "#0A0A14",
-    "gradient": "linear-gradient(90deg, #A8FF00, #00FFEF)",
-    "backdrop": "linear-gradient(135deg, #0A0A14, #1C1C2E)",
+    "color": "#BCEF45",
+    "action": "#0F0540",
+    "backdrop": "#0F0540",
     "shapes": [
       "circle(14% at 50% 19%)",
       "polygon(8% 44%, 92% 44%, 89% 60%, 81% 75%, 68% 87%, 50% 92%, 32% 87%, 19% 75%, 11% 60%)"
@@ -41,21 +40,21 @@ export const appBrands = {
   }
 };
 
-export default function AppMark({ app, size = 32 }) {
-  const { color, shapes, gradient, backdrop } = appBrands[app];
-  return <span aria-hidden="true" style={{
+export default function AppMark({ app, size = 32, inverted = false }) {
+  const { color, action, shapes, gradient, backdrop } = appBrands[app];
+  return <span className="app-brand-mark" aria-hidden="true" style={{
     display: "inline-grid",
     placeItems: "center",
     width: size,
     height: size,
     flexShrink: 0,
-    background: backdrop ?? "#18171c",
+    background: inverted ? color : (backdrop ?? "#18171c"),
     border: "1px solid rgba(255,255,255,0.28)",
     borderRadius: size * 0.26,
   }}>
     <span style={{ position: "relative", width: "68%", height: "68%" }}>
-      {shapes.map(shape => <span key={shape} style={{
-        position: "absolute", inset: 0, background: gradient ?? color, clipPath: shape,
+      {shapes.map(shape => <span className="app-brand-shape" key={shape} style={{
+        position: "absolute", inset: 0, background: inverted ? action : (gradient ?? color), clipPath: shape,
       }} />)}
     </span>
   </span>;

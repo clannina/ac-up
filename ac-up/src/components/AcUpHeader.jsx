@@ -6,7 +6,7 @@ import { Home as HomeIcon, User } from "lucide-react";
 // pittogramma + "AC Sapora" a sinistra, a destra: icona AC Home, icona AcPepe, Home, Profilo.
 export default function AcUpHeader() {
   return (
-    <div className="flex items-center justify-between mb-4">
+    <div className="sapora-header flex items-center justify-between mb-4">
       <div className="flex items-center gap-2">
         <AppMark app="sapora" size={32} />
         <h1 className="font-display text-2xl" style={{ color: "#fff" }}>AC Sapora</h1>

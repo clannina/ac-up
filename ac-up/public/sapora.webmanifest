@@ -5,8 +5,8 @@
   "start_url": "/ac-up",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#2B2A1F",
-  "background_color": "#FBF8F2",
+  "theme_color": "#0F0540",
+  "background_color": "#0F0540",
   "icons": [
     {
       "src": "/icons/ac-up-icon-192.png",
