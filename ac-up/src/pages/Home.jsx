@@ -276,10 +276,13 @@ export default function Home() {
       </div>
 
       {/* Messaggio positivo, al posto della card Obiettivo (spostata in Salute) */}
-      <div className={`${GLASS} rounded-[28px] p-7 mb-10`}>
+      <div
+        className="rounded-[28px] p-7 mb-10"
+        style={{ background: "var(--app-accent)", color: "var(--app-background)" }}
+      >
         <div className="flex items-start gap-3">
           <span className="text-3xl leading-none">{message.emoji}</span>
-          <p className="text-2xl font-semibold text-white leading-snug">{message.text}</p>
+          <p className="text-2xl font-semibold leading-snug">{message.text}</p>
         </div>
       </div>
 
