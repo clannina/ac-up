@@ -13,7 +13,7 @@ export default function AcPepeHeader() {
   const isProprietario = session?.user?.id === PROPRIETARIO_ID;
 
   return (
-    <div className="flex items-center justify-between mb-4">
+    <div className="pepe-header flex items-center justify-between mb-4">
       <div className="flex items-center gap-2">
         <AppMark app="pepe" size={32} />
         <h1 className="font-display text-2xl" style={{ color: "#fff" }}>AcPepe</h1>

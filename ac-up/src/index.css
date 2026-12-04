@@ -35,57 +35,72 @@ body {
   background: conic-gradient(#5C8A63 calc(var(--pct) * 1%), #ECEEDF 0);
 }
 
-/* AC Sapora uses its own palette, including on the shared sign-in screen. */
-.sapora {
-  --sapora-ink: var(--app-background);
-  --sapora-lime: var(--app-accent);
-  --sapora-surface: color-mix(in srgb, var(--sapora-ink) 90%, white);
-  --sapora-stroke: color-mix(in srgb, var(--sapora-ink) 76%, white);
-  --sapora-text: #f3efff;
-  --sapora-control-ink: var(--sapora-lime);
-  color: var(--sapora-text);
+/* Duotone themes, scoped to the apps that use them. */
+:is(.sapora, .pepe) {
+  --duotone-ink: var(--app-background);
+  --duotone-accent: var(--app-accent);
+  --duotone-surface: color-mix(in srgb, var(--duotone-ink) 90%, white);
+  --duotone-stroke: color-mix(in srgb, var(--duotone-ink) 76%, white);
+  --duotone-text: #f3efff;
+  --duotone-control-ink: var(--duotone-accent);
+  --duotone-filled-ink: var(--duotone-ink);
+  color: var(--duotone-text);
   color-scheme: dark;
 }
 
-.sapora .sapora-ambient { display: none; }
-
-.sapora :is(h1, h2, h3, h4, h5, h6, .lucide) {
-  color: var(--sapora-control-ink) !important;
+.sapora {
+  --sapora-text: var(--duotone-text);
+  --sapora-lime: var(--duotone-accent);
 }
 
-.sapora :is(button, [role="button"], nav a) {
-  color: var(--sapora-control-ink) !important;
+.pepe {
+  --duotone-filled-ink: #fff;
 }
 
-.sapora :is(.sapora-primary, button.bg-white, button[aria-pressed="true"], nav a[aria-current="page"]) {
-  --sapora-control-ink: var(--sapora-ink);
-  background: var(--sapora-lime) !important;
-  border-color: var(--sapora-lime) !important;
+:is(.sapora, .pepe) .sapora-ambient { display: none; }
+
+:is(.sapora, .pepe) :is(h1, h2, h3, h4, h5, h6, .lucide) {
+  color: var(--duotone-control-ink) !important;
 }
 
-.sapora :is(.sapora-primary, button.bg-white):hover:not(:disabled) {
-  background: color-mix(in srgb, var(--sapora-lime) 88%, white) !important;
+:is(.sapora, .pepe) :is(button, [role="button"], nav a) {
+  color: var(--duotone-control-ink) !important;
 }
 
-.sapora .sapora-header .app-brand-mark { background: var(--sapora-ink) !important; }
-.sapora .sapora-header .app-brand-shape { background: var(--sapora-lime) !important; }
-
-.sapora nav > div {
-  background: var(--sapora-surface) !important;
-  border-color: var(--sapora-stroke) !important;
+:is(.sapora, .pepe) :is(.sapora-primary, .pepe-primary, button.bg-white, button[aria-pressed="true"], nav a[aria-current="page"]) {
+  --duotone-control-ink: var(--duotone-filled-ink);
+  background: var(--duotone-accent) !important;
+  border-color: var(--duotone-accent) !important;
 }
 
-.sapora :is(input:not([type="checkbox"]), select, textarea) {
-  background: var(--sapora-surface) !important;
-  border-color: var(--sapora-stroke) !important;
-  color: var(--sapora-text) !important;
+:is(.sapora, .pepe) :is(.sapora-primary, .pepe-primary, button.bg-white):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--duotone-accent) 88%, white) !important;
 }
 
-.sapora input[type="checkbox"] { accent-color: var(--sapora-lime); }
-.sapora :focus-visible { outline: 2px solid var(--sapora-lime); outline-offset: 3px; }
+:is(.sapora, .pepe) :is(.sapora-header, .pepe-header) .app-brand-mark { background: var(--duotone-ink) !important; }
+:is(.sapora, .pepe) :is(.sapora-header, .pepe-header) .app-brand-shape { background: var(--duotone-accent) !important; }
 
-.sapora :is(div.rounded-xl, div.rounded-full, div.rounded-\[28px\], span.rounded-full).bg-white {
-  background: var(--sapora-surface);
-  color: var(--sapora-text) !important;
+:is(.sapora, .pepe) nav > div {
+  background: var(--duotone-surface) !important;
+  border-color: var(--duotone-stroke) !important;
 }
-.sapora .kcal-ring { background: conic-gradient(var(--sapora-lime) calc(var(--pct) * 1%), var(--sapora-stroke) 0); }
+
+:is(.sapora, .pepe) :is(input:not([type="checkbox"]), select, textarea) {
+  background: var(--duotone-surface) !important;
+  border-color: var(--duotone-stroke) !important;
+  color: var(--duotone-text) !important;
+}
+
+:is(.sapora, .pepe) input[type="checkbox"] { accent-color: var(--duotone-accent); }
+:is(.sapora, .pepe) :focus-visible { outline: 2px solid var(--duotone-accent); outline-offset: 3px; }
+
+:is(.sapora, .pepe) :is(div.rounded-xl, div.rounded-full, div.rounded-\[28px\], span.rounded-full).bg-white {
+  background: var(--duotone-surface);
+  color: var(--duotone-text) !important;
+}
+:is(.sapora, .pepe) .kcal-ring { background: conic-gradient(var(--duotone-accent) calc(var(--pct) * 1%), var(--duotone-stroke) 0); }
+
+.pepe :is(.sapora-primary, .pepe-primary, button.bg-white, button[aria-pressed="true"], nav a[aria-current="page"]) {
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgb(26 0 51 / 45%);
+}

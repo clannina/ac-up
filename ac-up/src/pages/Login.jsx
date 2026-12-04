@@ -5,7 +5,7 @@ import { PrimaryButton, PageBackground } from "../components/ui";
 import AppMark from "../components/AppMark.jsx";
 import { useAuth } from "../lib/AuthContext";
 
-export default function Login({ sapora = false }) {
+export default function Login({ app }) {
   const { signIn, signUp } = useAuth();
   const [mode, setMode] = useState("signin");
   const [email, setEmail] = useState("");
@@ -41,10 +41,10 @@ export default function Login({ sapora = false }) {
       <PageBackground />
 
       <div className={`${GLASS} rounded-[28px] p-8 w-full max-w-sm relative`}>
-        {sapora ? (
+        {app ? (
           <div className="mb-4 flex flex-col items-center gap-2">
-            <AppMark app="sapora" size={48} />
-            <h1 className="font-display text-2xl">AC Sapora</h1>
+            <AppMark app={app} size={48} />
+            <h1 className="font-display text-2xl">{app === "pepe" ? "acPepe" : "AC Sapora"}</h1>
           </div>
         ) : (
           <img

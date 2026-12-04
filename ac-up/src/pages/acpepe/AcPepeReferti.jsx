@@ -179,7 +179,7 @@ export default function AcPepeReferti() {
             />
             <button
               onClick={confermaNuovaCategoria}
-              className="px-4 rounded-xl text-sm font-display"
+              className="pepe-primary px-4 rounded-xl text-sm font-display"
               style={{ background: T.forest, color: "#fff" }}
             >
               Aggiungi
@@ -212,6 +212,7 @@ export default function AcPepeReferti() {
               <button
                 onClick={() => setModalitaOrigine("file")}
                 className="flex-1 py-2 rounded-xl text-sm"
+                aria-pressed={modalitaOrigine === "file"}
                 style={modalitaOrigine === "file" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
               >
                 Carica file
@@ -219,6 +220,7 @@ export default function AcPepeReferti() {
               <button
                 onClick={() => setModalitaOrigine("link")}
                 className="flex-1 py-2 rounded-xl text-sm"
+                aria-pressed={modalitaOrigine === "link"}
                 style={modalitaOrigine === "link" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
               >
                 Incolla link Drive
@@ -268,7 +270,7 @@ export default function AcPepeReferti() {
         <button
           onClick={handleCarica}
           disabled={caricando}
-          className="w-full py-2.5 rounded-xl font-display text-sm flex items-center justify-center gap-2"
+          className="pepe-primary w-full py-2.5 rounded-xl font-display text-sm flex items-center justify-center gap-2"
           style={{ background: T.forest, color: "#fff" }}
         >
           {caricando ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
@@ -281,6 +283,7 @@ export default function AcPepeReferti() {
         <button
           onClick={() => setFiltro("tutti")}
           className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium"
+          aria-pressed={filtro === "tutti"}
           style={filtro === "tutti" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
         >
           Tutti
@@ -290,6 +293,7 @@ export default function AcPepeReferti() {
             key={t}
             onClick={() => setFiltro(t)}
             className="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium"
+            aria-pressed={filtro === t}
             style={filtro === t ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
           >
             {labelTipo(t)}

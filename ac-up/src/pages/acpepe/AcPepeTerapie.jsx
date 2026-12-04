@@ -211,6 +211,7 @@ export default function AcPepeTerapie() {
                       key={chiave}
                       onClick={() => handleSpunta(t, orario)}
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition"
+                      aria-pressed={fatto}
                       style={fatto ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
                     >
                       {fatto && <Check size={13} strokeWidth={3} />}
@@ -249,6 +250,7 @@ export default function AcPepeTerapie() {
           <button
             onClick={() => setNuova((prev) => ({ ...prev, frequenza: "giornaliera" }))}
             className="flex-1 py-2 rounded-xl text-sm"
+            aria-pressed={nuova.frequenza === "giornaliera"}
             style={nuova.frequenza === "giornaliera" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
           >
             Ogni giorno
@@ -256,6 +258,7 @@ export default function AcPepeTerapie() {
           <button
             onClick={() => setNuova((prev) => ({ ...prev, frequenza: "intervallo" }))}
             className="flex-1 py-2 rounded-xl text-sm"
+            aria-pressed={nuova.frequenza === "intervallo"}
             style={nuova.frequenza === "intervallo" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
           >
             A intervalli
@@ -391,7 +394,7 @@ export default function AcPepeTerapie() {
         <button
           onClick={handleNuova}
           disabled={salvando}
-          className="w-full py-2.5 rounded-xl font-display text-sm disabled:opacity-60"
+          className="pepe-primary w-full py-2.5 rounded-xl font-display text-sm disabled:opacity-60"
           style={{ background: T.forest, color: "#fff" }}
         >
           {salvando ? "Salvo..." : editingId ? "Aggiorna terapia" : "Aggiungi terapia"}

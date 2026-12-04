@@ -51,13 +51,13 @@ export default function AuthGate() {
 
   if (session === undefined && !authError) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={isAcUp ? { ...theme, color } : { background: T.paper, color: T.stone }}>
+      <div className="min-h-screen flex items-center justify-center" style={isAcUp || isAcPepe ? { ...theme, color } : { background: T.paper, color: T.stone }}>
         Caricamento...
       </div>
     );
   }
   if (!session) {
-    return isAcUp ? <div className="sapora" style={theme}><Login sapora /></div> : <Login />;
+    return isAcUp || isAcPepe ? <div className={app} style={theme}><Login app={app} /></div> : <Login />;
   }
   // AC Sapora e AC Home restano riservati al proprietario: chiunque altro
   // (es. una persona con cui condividi solo AcPepe) viene rimandato lì.
@@ -67,7 +67,7 @@ export default function AuthGate() {
     return <Navigate to="/ac-pepe" replace />;
   }
   return (
-    <div className={isAcUp ? "sapora min-h-screen pb-20" : "min-h-screen"} style={theme}>
+    <div className={isAcUp ? "sapora min-h-screen pb-20" : isAcPepe ? "pepe min-h-screen" : "min-h-screen"} style={theme}>
       <Outlet />
       {isAcUp && <NavBar />}
       {isAcHome && isProprietario && <AcHomeNavBar />}

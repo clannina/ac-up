@@ -89,7 +89,7 @@ export default function AcPepeScadenze() {
         {pushAttive ? (
           <p className="text-xs font-medium" style={{ color: "#fff" }}>✓ Notifiche attive su questo dispositivo</p>
         ) : (
-          <button onClick={handleAttivaPush} className="w-full py-2 rounded-xl text-sm font-display" style={{ background: T.forest, color: "#fff" }}>
+          <button onClick={handleAttivaPush} className="pepe-primary w-full py-2 rounded-xl text-sm font-display" style={{ background: T.forest, color: "#fff" }}>
             Attiva notifiche su questo dispositivo
           </button>
         )}
@@ -154,7 +154,7 @@ export default function AcPepeScadenze() {
           style={{ background: "#fff" }}
         />
 
-        <button onClick={handleNuova} className="w-full py-2.5 rounded-xl font-display text-sm" style={{ background: T.forest, color: "#fff" }}>
+        <button onClick={handleNuova} className="pepe-primary w-full py-2.5 rounded-xl font-display text-sm" style={{ background: T.forest, color: "#fff" }}>
           {editingId ? "Aggiorna scadenza" : "Aggiungi scadenza"}
         </button>
       </div>

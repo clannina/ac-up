@@ -19,10 +19,9 @@ export const appBrands = {
     ]
   },
   "pepe": {
-    "color": "#FF6B35",
-    "action": "#0047AB",
-    "gradient": "linear-gradient(90deg, #FF6B35, #FF1840)",
-    "backdrop": "linear-gradient(135deg, #0047AB, #1A1A2E)",
+    "color": "#FF4500",
+    "action": "#1A0033",
+    "backdrop": "#1A0033",
     "shapes": [
       "circle(14% at 21% 33%)",
       "circle(15% at 50% 20%)",

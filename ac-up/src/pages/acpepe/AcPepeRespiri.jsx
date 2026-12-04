@@ -207,6 +207,7 @@ export default function AcPepeRespiri() {
         <button
           onClick={() => setScheda("respiri")}
           className="flex-1 py-2.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-1.5"
+          aria-pressed={scheda === "respiri"}
           style={scheda === "respiri" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
         >
           <Wind size={16} /> Respiri
@@ -214,6 +215,7 @@ export default function AcPepeRespiri() {
         <button
           onClick={() => setScheda("addome")}
           className="flex-1 py-2.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-1.5"
+          aria-pressed={scheda === "addome"}
           style={scheda === "addome" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
         >
           <Ruler size={16} /> Addome
@@ -221,6 +223,7 @@ export default function AcPepeRespiri() {
         <button
           onClick={() => setScheda("peso")}
           className="flex-1 py-2.5 rounded-2xl text-sm font-medium flex items-center justify-center gap-1.5"
+          aria-pressed={scheda === "peso"}
           style={scheda === "peso" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
         >
           <Scale size={16} /> Peso
@@ -260,7 +263,7 @@ export default function AcPepeRespiri() {
             <div className="flex flex-col gap-3">
               <button
                 onClick={avviaConteggio}
-                className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-display text-base"
+                className="pepe-primary flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-display text-base"
                 style={{ background: "#fff", color: T.forest }}
               >
                 <Play size={18} /> Avvia monitoraggio
@@ -302,7 +305,7 @@ export default function AcPepeRespiri() {
               <button
                 onClick={salvaManuale}
                 disabled={!bpmManuale}
-                className="px-5 py-2.5 rounded-2xl text-sm font-display disabled:opacity-40"
+                className="pepe-primary px-5 py-2.5 rounded-2xl text-sm font-display disabled:opacity-40"
                 style={{ background: "#fff", color: T.forest }}
               >
                 Salva misurazione
@@ -359,7 +362,7 @@ export default function AcPepeRespiri() {
               </button>
               <button
                 onClick={salvaRisultato}
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-2xl text-sm font-display"
+                className="pepe-primary flex items-center gap-1.5 px-5 py-2.5 rounded-2xl text-sm font-display"
                 style={{ background: "#fff", color: T.forest }}
               >
                 Salva misurazione
@@ -487,7 +490,7 @@ export default function AcPepeRespiri() {
             <button
               onClick={salvaAddome}
               disabled={salvandoAddome || !nuovoAddome.circonferenza_cm}
-              className="w-full py-2.5 rounded-xl font-display text-sm disabled:opacity-40"
+              className="pepe-primary w-full py-2.5 rounded-xl font-display text-sm disabled:opacity-40"
               style={{ background: "#fff", color: T.forest }}
             >
               {salvandoAddome ? "Salvo..." : "Salva misurazione"}
@@ -580,6 +583,7 @@ export default function AcPepeRespiri() {
               <button
                 onClick={() => setQuandoPeso("oggi")}
                 className="flex-1 py-2 rounded-xl text-sm"
+                aria-pressed={quandoPeso === "oggi"}
                 style={quandoPeso === "oggi" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
               >
                 Oggi
@@ -587,6 +591,7 @@ export default function AcPepeRespiri() {
               <button
                 onClick={() => setQuandoPeso("calendario")}
                 className="flex-1 py-2 rounded-xl text-sm"
+                aria-pressed={quandoPeso === "calendario"}
                 style={quandoPeso === "calendario" ? { background: "#fff", color: T.forest } : { background: "rgba(255,255,255,0.2)", color: "#fff" }}
               >
                 Calendario
@@ -616,7 +621,7 @@ export default function AcPepeRespiri() {
             <button
               onClick={salvaPeso}
               disabled={salvandoPeso || !nuovoPeso.peso_kg}
-              className="w-full py-2.5 rounded-xl font-display text-sm disabled:opacity-40"
+              className="pepe-primary w-full py-2.5 rounded-xl font-display text-sm disabled:opacity-40"
               style={{ background: "#fff", color: T.forest }}
             >
               {salvandoPeso ? "Salvo..." : "Salva misurazione"}

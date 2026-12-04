@@ -6,22 +6,24 @@ import { PROPRIETARIO_ID } from "./lib/ownership.js";
 
 // Card di lancio per ogni app dell'hub.
 function AppCard({ to, title, subtitle, app }) {
+  const inverted = app === "sapora" || app === "pepe";
+  const cardInk = app === "pepe" ? "#fff" : "#000";
   return (
     <Link
       to={to}
-      style={app === "sapora" ? { background: appBrands.sapora.color } : undefined}
+      style={inverted ? { background: appBrands[app].color, color: cardInk } : undefined}
       className={`${GLASS} group relative flex flex-col justify-between p-4 rounded-3xl transition-transform duration-200 hover:-translate-y-1 active:scale-[0.98]`}
     >
       <div className="flex items-start justify-between">
-        <AppMark app={app} size={64} inverted={app === "sapora"} />
-        <span className="flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-black opacity-80 group-hover:opacity-100 transition-opacity">
+        <AppMark app={app} size={64} inverted={inverted} />
+        <span className="flex items-center gap-1 text-xs font-mono uppercase tracking-wider opacity-80 group-hover:opacity-100 transition-opacity">
           Apri
           <span className="text-lg font-bold">→</span>
         </span>
       </div>
       <div className="mt-4">
-        <h2 className="text-2xl font-semibold text-black">{title}</h2>
-        <p className="text-sm opacity-70 mt-1 text-black">{subtitle}</p>
+        <h2 className="text-2xl font-semibold">{title}</h2>
+        <p className={app === "pepe" ? "text-sm font-semibold mt-1" : "text-sm opacity-70 mt-1"}>{subtitle}</p>
       </div>
     </Link>
   );
