@@ -5,7 +5,7 @@ import { PROPRIETARIO_ID } from "../lib/ownership.js";
 
 // Header condiviso per tutte le pagine di AcPepe:
 // pittogramma + "AcPepe" a sinistra, scorciatoie a destra.
-// Le icone per AC UP/AC Home compaiono solo per la proprietaria (Anna);
+// Le icone per AC Sapora/AC Home compaiono solo per la proprietaria (Anna);
 // il logout è invece sempre visibile, per chiunque acceda.
 export default function AcPepeHeader() {
   const { session, signOut } = useAuth();
@@ -21,8 +21,8 @@ export default function AcPepeHeader() {
       <div className="flex items-center gap-4">
         {isProprietario && (
           <>
-            <Link to="/ac-up" title="Vai a AC UP">
-              <img src="/icons/ac-up-logo-transparent.png" alt="AC UP" className="w-7 h-7 opacity-90" />
+            <Link to="/ac-up" title="Vai a AC Sapora">
+              <img src="/icons/ac-up-logo-transparent.png" alt="AC Sapora" className="w-7 h-7 opacity-90" />
             </Link>
             <Link to="/ac-home" title="Vai a AC Home">
               <img src="/icons/ac-home-logo-transparent.png" alt="AC Home" className="w-7 h-7 opacity-90" />

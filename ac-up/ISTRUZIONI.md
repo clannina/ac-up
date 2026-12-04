@@ -1,4 +1,4 @@
-# AC UP — Istruzioni per mettere online l'app (nessun comando da scrivere)
+# AC Sapora — Istruzioni per mettere online l'app (nessun comando da scrivere)
 
 Segui questi passaggi in ordine. Non serve installare nulla sul computer.
 

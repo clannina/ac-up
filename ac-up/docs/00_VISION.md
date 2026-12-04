@@ -1,4 +1,4 @@
-# AC UP – Product Vision
+# AC Sapora – Product Vision
 
 **Versione:** 2.0  
 **Stato:** Ufficiale  
@@ -6,9 +6,9 @@
 
 ---
 
-# Cos'è AC UP
+# Cos'è AC Sapora
 
-AC UP è una piattaforma digitale progettata per aiutare le persone a costruire un'alimentazione più equilibrata attraverso la pianificazione intelligente dei pasti.
+AC Sapora è una piattaforma digitale progettata per aiutare le persone a costruire un'alimentazione più equilibrata attraverso la pianificazione intelligente dei pasti.
 
 L'obiettivo non è contare calorie.
 
@@ -16,7 +16,7 @@ L'obiettivo non è imporre una dieta.
 
 L'obiettivo è semplificare ogni decisione quotidiana legata all'alimentazione.
 
-AC UP accompagna l'utente dalla pianificazione della settimana fino alla preparazione dei pasti, trasformando un processo spesso complicato in un'esperienza semplice, organizzata e piacevole.
+AC Sapora accompagna l'utente dalla pianificazione della settimana fino alla preparazione dei pasti, trasformando un processo spesso complicato in un'esperienza semplice, organizzata e piacevole.
 
 ---
 
@@ -24,7 +24,7 @@ AC UP accompagna l'utente dalla pianificazione della settimana fino alla prepara
 
 Diventare il punto di riferimento per chi desidera organizzare la propria alimentazione senza rinunciare alla libertà di scelta.
 
-AC UP deve evolvere da semplice applicazione nutrizionale a vero assistente personale capace di supportare l'utente ogni giorno.
+AC Sapora deve evolvere da semplice applicazione nutrizionale a vero assistente personale capace di supportare l'utente ogni giorno.
 
 L'app non sostituisce il professionista della nutrizione.
 
@@ -44,13 +44,13 @@ Ogni funzione dell'app deve aiutare l'utente a rispondere rapidamente a domande 
 - Sto seguendo il mio piano?
 - Sto migliorando?
 
-Se una funzione non aiuta a risolvere uno di questi problemi, probabilmente non appartiene ad AC UP.
+Se una funzione non aiuta a risolvere uno di questi problemi, probabilmente non appartiene ad AC Sapora.
 
 ---
 
 # La promessa del prodotto
 
-AC UP promette un'esperienza che sia:
+AC Sapora promette un'esperienza che sia:
 
 - semplice da usare;
 - piacevole da consultare;
@@ -86,7 +86,7 @@ Preferenze alimentari, obiettivi, allergie, stile di vita e progressi devono inf
 
 ## 3. La continuità conta più della perfezione
 
-AC UP incoraggia la costanza.
+AC Sapora incoraggia la costanza.
 
 Mai il senso di colpa.
 
@@ -121,7 +121,7 @@ Le informazioni devono essere:
 
 # Personalità del brand
 
-AC UP deve essere percepita come:
+AC Sapora deve essere percepita come:
 
 - professionale;
 - rassicurante;
@@ -159,7 +159,7 @@ Da evitare:
 
 # Esperienza utente
 
-Aprendo AC UP l'utente deve capire immediatamente:
+Aprendo AC Sapora l'utente deve capire immediatamente:
 
 - dove si trova;
 - cosa deve fare;
@@ -174,7 +174,7 @@ L'interfaccia deve trasmettere calma e ordine.
 
 # Obiettivi del prodotto
 
-AC UP deve permettere all'utente di:
+AC Sapora deve permettere all'utente di:
 
 - pianificare automaticamente la settimana alimentare;
 - modificare facilmente ogni pasto;
@@ -185,9 +185,9 @@ AC UP deve permettere all'utente di:
 
 ---
 
-# Cosa AC UP non deve diventare
+# Cosa AC Sapora non deve diventare
 
-AC UP non deve essere:
+AC Sapora non deve essere:
 
 - un'app complicata;
 - un gestionale pieno di menu;
@@ -232,7 +232,7 @@ Una funzionalità è completata solo se:
 
 # Visione a lungo termine
 
-Nel tempo AC UP evolverà in una piattaforma completa dedicata al benessere alimentare.
+Nel tempo AC Sapora evolverà in una piattaforma completa dedicata al benessere alimentare.
 
 Le future evoluzioni comprenderanno:
 
@@ -260,4 +260,4 @@ Prima di sviluppare qualsiasi funzionalità il team deve porsi una sola domanda:
 
 Se la risposta è **no**, la soluzione deve essere ripensata.
 
-La semplicità è il principio guida di AC UP.
+La semplicità è il principio guida di AC Sapora.

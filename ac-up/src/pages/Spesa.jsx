@@ -151,7 +151,7 @@ export default function Spesa() {
     if (missingCount === 0) return;
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Lista della spesa AC UP", text: shareText });
+        await navigator.share({ title: "Lista della spesa AC Sapora", text: shareText });
       } catch {
         // l'utente ha annullato la condivisione, nessun errore da mostrare
       }

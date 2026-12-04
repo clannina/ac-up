@@ -1,5 +1,5 @@
 /**
- * Design system condiviso da tutte le pagine di AC UP — stile "vetro
+ * Design system condiviso da tutte le pagine di AC Sapora — stile "vetro
  * liquido": sfondo a gradiente vivido con i colori del brand, card di
  * vetro semi-trasparenti sopra, testo bianco. I numeri/icone dentro gli
  * anelli usano un cerchio bianco pieno (non trasparente) con testo scuro,

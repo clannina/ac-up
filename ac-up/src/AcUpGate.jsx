@@ -4,7 +4,7 @@ import Login from "./pages/Login.jsx";
 import { useAuth } from "./lib/AuthContext.jsx";
 import { T } from "./lib/theme";
 
-// Stessa logica che prima stava in App.jsx, ma applicata solo alle route di AC UP.
+// Stessa logica che prima stava in App.jsx, ma applicata solo alle route di AC Sapora.
 // Cosi' Hub e AC Home restano fuori da questo controllo di sessione.
 export default function AcUpGate() {
   const { session, authError } = useAuth();

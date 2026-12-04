@@ -66,7 +66,7 @@ export default function Hub() {
         {isProprietario && (
           <AppCard
             to="/ac-up"
-            title="AC UP"
+            title="AC Sapora"
             subtitle="Nutrizione e piano pasti"
             logo="/icons/ac-up-logo-transparent.png"
           />

@@ -1,4 +1,4 @@
-# AC UP – Brand Identity
+# AC Sapora – Brand Identity
 
 Version: 1.0
 
@@ -8,7 +8,7 @@ Status: Approved
 
 # Brand Purpose
 
-AC UP nasce per rendere la pianificazione alimentare semplice, organizzata e sostenibile.
+AC Sapora nasce per rendere la pianificazione alimentare semplice, organizzata e sostenibile.
 
 L'app non vuole convincere le persone a seguire una dieta.
 
@@ -20,7 +20,7 @@ Ogni scelta progettuale deve contribuire a ridurre lo stress legato all'alimenta
 
 # Brand Promise
 
-AC UP promette un'esperienza semplice.
+AC Sapora promette un'esperienza semplice.
 
 L'utente deve sapere cosa mangiare.
 
@@ -88,7 +88,7 @@ Ogni dettaglio deve essere curato.
 
 # Personality
 
-AC UP è:
+AC Sapora è:
 
 ✔ Professionale
 
@@ -150,7 +150,7 @@ Preferire:
 
 # Emotional Goal
 
-Aprendo AC UP l'utente deve provare:
+Aprendo AC Sapora l'utente deve provare:
 
 tranquillità
 
@@ -184,7 +184,7 @@ Le informazioni sono più importanti delle decorazioni.
 
 # User Relationship
 
-AC UP non giudica.
+AC Sapora non giudica.
 
 Non rimprovera.
 
@@ -200,7 +200,7 @@ Organizza.
 
 # Competitive Positioning
 
-AC UP si posiziona tra:
+AC Sapora si posiziona tra:
 
 Apple Health
 

@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import { Home as HomeIcon, User } from "lucide-react";
 
-// Header condiviso per tutte le pagine di AC UP:
-// pittogramma + "AC UP" a sinistra, a destra: icona AC Home, icona AcPepe, Home, Profilo.
+// Header condiviso per tutte le pagine di AC Sapora:
+// pittogramma + "AC Sapora" a sinistra, a destra: icona AC Home, icona AcPepe, Home, Profilo.
 export default function AcUpHeader() {
   return (
     <div className="flex items-center justify-between mb-4">
       <div className="flex items-center gap-2">
-        <img src="/icons/ac-up-logo-transparent.png" alt="AC UP" className="w-8 h-8" />
-        <h1 className="font-display text-2xl" style={{ color: "#fff" }}>AC UP</h1>
+        <img src="/icons/ac-up-logo-transparent.png" alt="AC Sapora" className="w-8 h-8" />
+        <h1 className="font-display text-2xl" style={{ color: "#fff" }}>AC Sapora</h1>
       </div>
 
       <div className="flex items-center gap-4">

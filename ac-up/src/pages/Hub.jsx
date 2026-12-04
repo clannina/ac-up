@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { PAGE_GRADIENT, GLASS } from "./lib/theme";
 
 // Card di lancio per ogni app dell'hub.
-// accent: classe Tailwind per il bordo/testo distintivo dell'app (corallo per AC UP, es. sky per AC Home)
+// accent: classe Tailwind per il bordo/testo distintivo dell'app (corallo per AC Sapora, es. sky per AC Home)
 function AppCard({ to, title, subtitle, emoji, accent }) {
   return (
     <Link
@@ -36,7 +36,7 @@ export default function Hub() {
       <div className="w-full max-w-md flex flex-col gap-5">
         <AppCard
           to="/ac-up"
-          title="AC UP"
+          title="AC Sapora"
           subtitle="Nutrizione e piano pasti"
           emoji="🥗"
           accent="text-orange-400" // corallo, coerente col design esistente

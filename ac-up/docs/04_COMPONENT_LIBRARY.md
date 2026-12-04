@@ -1,4 +1,4 @@
-# AC UP – Component Library
+# AC Sapora – Component Library
 
 Version: 1.0
 

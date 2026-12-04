@@ -33,7 +33,7 @@ function giorniMancanti(dataScadenza) {
   return Math.round((d - oggiZero) / (1000 * 60 * 60 * 24));
 }
 
-// Stessa logica di saluto/data usata in AC UP (Home.jsx), per coerenza tra le due app.
+// Stessa logica di saluto/data usata in AC Sapora (Home.jsx), per coerenza tra le due app.
 function greeting() {
   const h = new Date().getHours();
   if (h < 12) return "Buongiorno";
@@ -111,7 +111,7 @@ export default function AcHomeDashboard() {
     >
       <AcHomeHeader />
 
-      {/* Data + saluto, stesso pattern di AC UP */}
+      {/* Data + saluto, stesso pattern di AC Sapora */}
       <div className="mb-6">
         <p className="font-mono-num text-xs uppercase tracking-wider mb-1" style={{ color: "rgba(255,255,255,0.7)" }}>
           {todayLabel()}

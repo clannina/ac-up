@@ -1,4 +1,4 @@
-# AC UP – Design Tokens
+# AC Sapora – Design Tokens
 
 Version: 1.0
 

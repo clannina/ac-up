@@ -152,7 +152,7 @@ export default function Ricette() {
     <Page>
       <div className="mb-8">
         <SectionTitle className="text-3xl">Ricette</SectionTitle>
-        <p className="mt-2 text-white/70">Archivio ricette AC UP, collegato al database.</p>
+        <p className="mt-2 text-white/70">Archivio ricette AC Sapora, collegato al database.</p>
       </div>
 
       <div className="relative mb-5">

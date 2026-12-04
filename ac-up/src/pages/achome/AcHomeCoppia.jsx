@@ -54,7 +54,7 @@ function etichettaMese(anno, mese) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-// Header ridotto per chi non è proprietario (Vanna): niente link ad AC UP o al resto di AC Home.
+// Header ridotto per chi non è proprietario (Vanna): niente link ad AC Sapora o al resto di AC Home.
 function HeaderOspite() {
   return (
     <div className="flex items-center justify-between mb-4">

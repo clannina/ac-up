@@ -1,4 +1,4 @@
-# AC UP – Design System
+# AC Sapora – Design System
 
 **Versione:** 1.0  
 **Stato:** Ufficiale  
@@ -8,7 +8,7 @@
 
 # Scopo
 
-Il Design System definisce tutte le regole visive e comportamentali dell'interfaccia di AC UP.
+Il Design System definisce tutte le regole visive e comportamentali dell'interfaccia di AC Sapora.
 
 Ogni nuova schermata, componente o funzionalità deve rispettare questo documento.
 

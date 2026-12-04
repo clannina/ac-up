@@ -12,7 +12,7 @@ export function PageBackground() {
   );
 }
 
-/** Wrapper di pagina: sfondo a gradiente vivido + macchie sfumate + header AC UP + contenitore centrato. */
+/** Wrapper di pagina: sfondo a gradiente vivido + macchie sfumate + header AC Sapora + contenitore centrato. */
 export function Page({ children, maxWidth = "max-w-6xl" }) {
   return (
     <div className="min-h-screen relative overflow-hidden" style={{ background: PAGE_GRADIENT }}>

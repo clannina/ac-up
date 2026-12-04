@@ -26,7 +26,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Hub />} />
-      {/* Tutte le route, sia AC UP che AC Home che AcPepe, passano dallo stesso gate di login */}
+      {/* Tutte le route, sia AC Sapora che AC Home che AcPepe, passano dallo stesso gate di login */}
       <Route element={<AuthGate />}>
         <Route path="ac-up" element={<Home />} />
         <Route path="menu" element={<Menu />} />
