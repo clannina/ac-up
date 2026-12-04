@@ -12,7 +12,7 @@ const GRUPPI = [
   { id: "mediche", label: "Spese mediche", icon: HeartPulse },
 ];
 
-const BACKGROUND = "linear-gradient(180deg, #0DAE8C 0%, #1A7FA3 55%, #5FA8DC 100%)";
+const BACKGROUND = "var(--app-background)";
 const VUOTO = { categoria_id: "", importo: "", descrizione: "", giorno_mese: "1", fino_al: "" };
 
 export default function AcHomeRicorrenti() {

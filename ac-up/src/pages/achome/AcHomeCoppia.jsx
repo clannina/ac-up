@@ -7,10 +7,11 @@ import {
 import { T, GLASS } from "../../lib/theme";
 import { useAuth } from "../../lib/AuthContext.jsx";
 import { PROPRIETARIO_ID } from "../../lib/ownership.js";
+import AppMark from "../../components/AppMark.jsx";
 import AcHomeHeader from "../../components/AcHomeHeader.jsx";
 import { apriMese, aggiornaMese, creaVoce, aggiornaVoce, eliminaVoce } from "../../lib/acCoppia";
 
-const BACKGROUND = "linear-gradient(180deg, #0DAE8C 0%, #1A7FA3 55%, #5FA8DC 100%)";
+const BACKGROUND = "var(--app-background)";
 const NOME_A = "Anna";
 const NOME_B = "Vanna";
 
@@ -59,12 +60,12 @@ function HeaderOspite() {
   return (
     <div className="flex items-center justify-between mb-4">
       <div className="flex items-center gap-2">
-        <img src="/icons/ac-home-logo-transparent.png" alt="AC Home" className="w-8 h-8" />
-        <h1 className="font-display text-2xl" style={{ color: "#fff" }}>AC Home</h1>
+        <AppMark app="coppia" />
+        <h1 className="font-display text-2xl" style={{ color: "#fff" }}>Soldi in coppia</h1>
       </div>
       <div className="flex items-center gap-4">
-        <Link to="/ac-pepe" title="Vai a AcPepe">
-          <img src="/icons/ac-pepe-logo-transparent.png" alt="AcPepe" className="w-7 h-7 opacity-90" />
+        <Link to="/ac-pepe" title="Vai a AcPepe" aria-label="Vai a AcPepe">
+          <AppMark app="pepe" size={28} />
         </Link>
         <Link to="/" title="Hub" className="text-white">
           <HomeIcon size={22} />
@@ -311,7 +312,7 @@ export default function AcHomeCoppia() {
 
   return (
     <div className="min-h-screen pb-28 px-4 pt-6" style={{ background: BACKGROUND }}>
-      {isProprietario ? <AcHomeHeader /> : <HeaderOspite />}
+      {isProprietario ? <AcHomeHeader app="coppia" title="Soldi in coppia" /> : <HeaderOspite />}
       <h1 className="font-display text-2xl mb-1" style={{ color: "#fff" }}>Soldi in coppia</h1>
       <p className="text-xs mb-4" style={{ color: BIANCO_SOFT }}>
         Conto comune per le spese condivise, conti personali per il resto.

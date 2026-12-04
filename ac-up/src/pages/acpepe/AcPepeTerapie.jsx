@@ -15,7 +15,7 @@ import {
   avanzaProssimaDose,
 } from "../../lib/acPepe";
 
-const BACKGROUND = "linear-gradient(180deg, #EE6C04 0%, #AB003E 100%)";
+const BACKGROUND = "var(--app-background)";
 const VUOTO = {
   nome: "", orario1: "", dose1: "", orario2: "", dose2: "", orario3: "", dose3: "", note: "",
   frequenza: "giornaliera",

@@ -7,7 +7,7 @@
  */
 export const T = {
   sage: "#5E8C61",
-  forest: "#45684A",
+  forest: "var(--app-primary, #45684A)",
   paper: "#F7F8F4",
   ink: "#1E2B22",
   stone: "#6B746D",
@@ -21,7 +21,7 @@ export const T = {
 
 /** Sfondo a gradiente pieno pagina. */
 export const PAGE_GRADIENT =
-  "linear-gradient(135deg, #2E4A31 0%, #5E8C61 28%, #E76F51 62%, #F2994A 100%)";
+  "var(--app-background, #6944A7)";
 
 /** Pannello di vetro sopra lo sfondo colorato. */
 export const GLASS =

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, useLocation, Navigate } from "react-router-dom";
+import { appBrands } from "./components/AppMark.jsx";
 import NavBar from "./components/NavBar.jsx";
 import AcHomeNavBar from "./components/AcHomeNavBar.jsx";
 import AcPepeNavBar from "./components/AcPepeNavBar.jsx";
@@ -52,8 +53,14 @@ export default function AuthGate() {
   if ((isAcUp || (isAcHome && !isCoppia)) && !isProprietario) {
     return <Navigate to="/ac-pepe" replace />;
   }
+  const app = isAcUp ? "sapora" : isCoppia ? "coppia" : isAcHome ? "home" : "pepe";
+  const primary = appBrands[app].color;
   return (
-    <div className={`min-h-screen ${isAcUp ? "pb-20" : ""}`}>
+    <div className={`min-h-screen ${isAcUp ? "pb-20" : ""}`} style={{
+      "--app-primary": primary,
+      "--app-background": `linear-gradient(145deg, ${primary}, color-mix(in srgb, ${primary} 64%, #171022))`,
+      background: "var(--app-background)",
+    }}>
       <Outlet />
       {isAcUp && <NavBar />}
       {isAcHome && isProprietario && <AcHomeNavBar />}

@@ -5,7 +5,7 @@ import { T, GLASS } from "../../lib/theme";
 import { getSpese, getEntrate } from "../../lib/acHome";
 import AcHomeHeader from "../../components/AcHomeHeader.jsx";
 
-const BACKGROUND = "linear-gradient(180deg, #0DAE8C 0%, #1A7FA3 55%, #5FA8DC 100%)";
+const BACKGROUND = "var(--app-background)";
 const MESI_LABEL = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
 
 export default function AcHomeStorico() {

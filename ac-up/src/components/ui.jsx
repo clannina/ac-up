@@ -5,9 +5,9 @@ import AcUpHeader from "./AcUpHeader.jsx";
 export function PageBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-0">
-      <div className="absolute -top-20 -right-16 w-80 h-80 rounded-full blur-3xl opacity-50" style={{ background: "#F2C14E" }} />
-      <div className="absolute top-1/2 -left-24 w-96 h-96 rounded-full blur-3xl opacity-40" style={{ background: T.protein }} />
-      <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-40" style={{ background: T.carbs }} />
+      <div className="absolute -top-20 -right-16 w-80 h-80 rounded-full blur-3xl opacity-50" style={{ background: "#9874CE" }} />
+      <div className="absolute top-1/2 -left-24 w-96 h-96 rounded-full blur-3xl opacity-40" style={{ background: "#462774" }} />
+      <div className="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-40" style={{ background: "#6944A7" }} />
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { getScadenze, creaScadenza, aggiornaScadenza, eliminaScadenza } from "..
 import { attivaNotifichePush, notifichePushAttive } from "../../lib/push";
 import AcPepeHeader from "../../components/AcPepeHeader.jsx";
 
-const BACKGROUND = "linear-gradient(180deg, #EE6C04 0%, #AB003E 100%)";
+const BACKGROUND = "var(--app-background)";
 const VUOTO = { titolo: "", data_scadenza: "", ricorrenza: "una_tantum", ora_notifica: "09:00", note: "" };
 
 function giorniMancanti(dataScadenza) {

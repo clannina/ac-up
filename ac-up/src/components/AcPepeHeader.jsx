@@ -1,3 +1,4 @@
+import AppMark from "./AppMark.jsx";
 import { Link } from "react-router-dom";
 import { Home as HomeIcon, LogOut } from "lucide-react";
 import { useAuth } from "../lib/AuthContext.jsx";
@@ -14,18 +15,18 @@ export default function AcPepeHeader() {
   return (
     <div className="flex items-center justify-between mb-4">
       <div className="flex items-center gap-2">
-        <img src="/icons/ac-pepe-logo-transparent.png" alt="AcPepe" className="w-8 h-8" />
+        <AppMark app="pepe" size={32} />
         <h1 className="font-display text-2xl" style={{ color: "#fff" }}>AcPepe</h1>
       </div>
 
       <div className="flex items-center gap-4">
         {isProprietario && (
           <>
-            <Link to="/ac-up" title="Vai a AC Sapora">
-              <img src="/icons/ac-up-logo-transparent.png" alt="AC Sapora" className="w-7 h-7 opacity-90" />
+            <Link to="/ac-up" title="Vai a AC Sapora" aria-label="Vai a AC Sapora">
+              <AppMark app="sapora" size={28} />
             </Link>
-            <Link to="/ac-home" title="Vai a AC Home">
-              <img src="/icons/ac-home-logo-transparent.png" alt="AC Home" className="w-7 h-7 opacity-90" />
+            <Link to="/ac-home" title="Vai a AC Home" aria-label="Vai a AC Home">
+              <AppMark app="home" size={28} />
             </Link>
           </>
         )}

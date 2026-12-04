@@ -1,17 +1,18 @@
+import AppMark from "./components/AppMark.jsx";
 import { Link } from "react-router-dom";
 import { GLASS } from "./lib/theme";
 import { useAuth } from "./lib/AuthContext.jsx";
 import { PROPRIETARIO_ID } from "./lib/ownership.js";
 
 // Card di lancio per ogni app dell'hub.
-function AppCard({ to, title, subtitle, logo }) {
+function AppCard({ to, title, subtitle, app }) {
   return (
     <Link
       to={to}
       className={`${GLASS} group relative flex flex-col justify-between p-4 rounded-3xl transition-transform duration-200 hover:-translate-y-1 active:scale-[0.98]`}
     >
       <div className="flex items-start justify-between">
-        <img src={logo} alt={title} className="w-20 h-20" />
+        <AppMark app={app} size={64} />
         <span className="flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-black opacity-80 group-hover:opacity-100 transition-opacity">
           Apri
           <span className="text-lg font-bold">→</span>
@@ -47,28 +48,28 @@ export default function Hub() {
             to="/ac-home"
             title="AC Home"
             subtitle="Spese casa, auto e scooter"
-            logo="/icons/ac-home-logo-transparent.png"
+            app="home"
           />
         )}
         <AppCard
           to="/ac-pepe"
           title="AcPepe"
           subtitle="Salute e terapie di Pepe"
-          logo="/icons/ac-pepe-logo-transparent.png"
+          app="pepe"
         />
         {/* Soldi in coppia: visibile a entrambe (Anna e Vanna) */}
         <AppCard
           to="/ac-home/coppia"
           title="Soldi in coppia"
           subtitle="Conto comune, quote e bilancio del mese"
-          logo="/icons/ac-home-logo-transparent.png"
+          app="coppia"
         />
         {isProprietario && (
           <AppCard
             to="/ac-up"
             title="AC Sapora"
             subtitle="Nutrizione e piano pasti"
-            logo="/icons/ac-up-logo-transparent.png"
+            app="sapora"
           />
         )}
       </div>
