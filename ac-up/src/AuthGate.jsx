@@ -54,11 +54,12 @@ export default function AuthGate() {
     return <Navigate to="/ac-pepe" replace />;
   }
   const app = isAcUp ? "sapora" : isCoppia ? "coppia" : isAcHome ? "home" : "pepe";
-  const { color, action } = appBrands[app];
+  const { color, action, gradient, backdrop } = appBrands[app];
   return (
     <div className={`min-h-screen ${isAcUp ? "pb-20" : ""}`} style={{
       "--app-primary": action,
-      "--app-background": `linear-gradient(145deg, color-mix(in srgb, ${action} 85%, ${color}), color-mix(in srgb, ${action} 70%, #171022))`,
+      "--app-accent": gradient ?? color,
+      "--app-background": backdrop ?? `linear-gradient(145deg, color-mix(in srgb, ${action} 85%, ${color}), color-mix(in srgb, ${action} 70%, #171022))`,
       background: "var(--app-background)",
     }}>
       <Outlet />

@@ -1,23 +1,29 @@
 export const appBrands = {
   "sapora": {
-    "color": "#CD82F5",
-    "action": "#622CB0",
+    "color": "#A8FF00",
+    "action": "#0A0A14",
+    "gradient": "linear-gradient(90deg, #A8FF00, #00FFEF)",
+    "backdrop": "linear-gradient(135deg, #0A0A14, #1C1C2E)",
     "shapes": [
       "circle(14% at 50% 19%)",
       "polygon(8% 44%, 92% 44%, 89% 60%, 81% 75%, 68% 87%, 50% 92%, 32% 87%, 19% 75%, 11% 60%)"
     ]
   },
   "home": {
-    "color": "#4F86FF",
-    "action": "#1746B0",
+    "color": "#FFF44F",
+    "action": "#92000A",
+    "gradient": "linear-gradient(90deg, #FFF44F, #FFB74D)",
+    "backdrop": "linear-gradient(135deg, #92000A, #4A0040)",
     "shapes": [
       "polygon(7% 43%,50% 7%,93% 43%)",
       "polygon(15% 50%,85% 50%,85% 93%,59% 93%,59% 70%,41% 70%,41% 93%,15% 93%)"
     ]
   },
   "pepe": {
-    "color": "#FF8A24",
-    "action": "#9A3D08",
+    "color": "#FF6B35",
+    "action": "#0047AB",
+    "gradient": "linear-gradient(90deg, #FF6B35, #FF1840)",
+    "backdrop": "linear-gradient(135deg, #0047AB, #1A1A2E)",
     "shapes": [
       "circle(14% at 21% 33%)",
       "circle(15% at 50% 20%)",
@@ -36,20 +42,20 @@ export const appBrands = {
 };
 
 export default function AppMark({ app, size = 32 }) {
-  const { color, shapes } = appBrands[app];
+  const { color, shapes, gradient, backdrop } = appBrands[app];
   return <span aria-hidden="true" style={{
     display: "inline-grid",
     placeItems: "center",
     width: size,
     height: size,
     flexShrink: 0,
-    background: "#18171c",
+    background: backdrop ?? "#18171c",
     border: "1px solid rgba(255,255,255,0.28)",
     borderRadius: size * 0.26,
   }}>
     <span style={{ position: "relative", width: "68%", height: "68%" }}>
       {shapes.map(shape => <span key={shape} style={{
-        position: "absolute", inset: 0, background: color, clipPath: shape,
+        position: "absolute", inset: 0, background: gradient ?? color, clipPath: shape,
       }} />)}
     </span>
   </span>;
