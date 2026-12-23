@@ -5,14 +5,11 @@ import { T, GLASS } from "../lib/theme";
 import { Page, SectionTitle, PrimaryButton } from "../components/ui";
 import { useAuth } from "../lib/AuthContext";
 import { supabase } from "../supabaseClient";
-import { nextWeekDates, toISODate, formatShortDate } from "../lib/week";
+import { buildShoppingItems, formatAmount } from "../lib/personalRecipes";
+import { nextWeekDates, toISODate, formatShortDate, readWeekOffset, rememberWeekOffset } from "../lib/week";
 
 const CATEGORY_ORDER = ["Carne", "Pesce", "Ortofrutta", "Latticini", "Uova", "Panetteria", "Dispensa", "Condimenti"];
 
-function formatQty(grams) {
-  if (grams >= 1000) return `${(grams / 1000).toFixed(grams % 1000 === 0 ? 0 : 1)} kg`;
-  return `${Math.round(grams)} g`;
-}
 
 // Condivide solo i prodotti selezionati (quelli che mancano), non l'intera lista.
 function buildShareText(orderedCategories, groupedMissing, dates) {
@@ -22,7 +19,7 @@ function buildShareText(orderedCategories, groupedMissing, dates) {
     if (!list || list.length === 0) return;
     lines.push(category.toUpperCase());
     list.forEach((item) => {
-      lines.push(`- ${item.name} (${formatQty(item.grams)})`);
+      lines.push(`- ${item.name} (${formatAmount(item.quantity,item.unit)})`);
     });
     lines.push("");
   });
@@ -31,7 +28,9 @@ function buildShareText(orderedCategories, groupedMissing, dates) {
 
 export default function Spesa() {
   const { session } = useAuth();
-  const dates = useMemo(() => nextWeekDates(), []);
+  const [weekOffset,setWeekOffset] = useState(readWeekOffset);
+  const dates = useMemo(() => nextWeekDates(weekOffset), [weekOffset]);
+  const changeWeek = (delta) => { const n=Math.max(-52,Math.min(52, weekOffset+delta)); if(n===weekOffset)return; rememberWeekOffset(n); setLoading(true); setError(null); setItems(null); setChecked({}); setWeekOffset(n); };
 
   const [items, setItems] = useState(null); // null = ancora da caricare
   const [checked, setChecked] = useState({}); // spuntato = manca, va comprato
@@ -52,7 +51,7 @@ export default function Spesa() {
 
       const { data: plan, error: planError } = await supabase
         .from("meal_plan")
-        .select("recipe_id")
+        .select("recipe_id, servings_override, recipes(id, owner_id, servings, personal_ingredients)")
         .eq("profile_id", session.user.id)
         .gte("meal_date", startISO)
         .lte("meal_date", endISO);
@@ -70,17 +69,12 @@ export default function Spesa() {
         return;
       }
 
-      // Quante volte ricorre ciascuna ricetta nella settimana (per moltiplicare le grammature).
-      const recipeCount = {};
-      plan.forEach((p) => {
-        recipeCount[p.recipe_id] = (recipeCount[p.recipe_id] || 0) + 1;
-      });
-      const recipeIds = Object.keys(recipeCount).map(Number);
+      const recipeIds = [...new Set(plan.filter(p=>p.recipe_id&&!p.recipes?.owner_id).map(p=>p.recipe_id))];
 
-      const { data: links, error: linksError } = await supabase
+      const { data: links, error: linksError } = recipeIds.length ? await supabase
         .from("recipe_ingredients")
         .select("recipe_id, grams, ingredients(name, supermarket_category)")
-        .in("recipe_id", recipeIds);
+        .in("recipe_id", recipeIds) : {data:[],error:null};
 
       if (!active) return;
       if (linksError) {
@@ -89,25 +83,14 @@ export default function Spesa() {
         return;
       }
 
-      // Somma le grammature di ogni ingrediente su tutta la settimana.
-      const totals = {};
-      (links ?? []).forEach((row) => {
-        const name = row.ingredients?.name;
-        if (!name) return;
-        const category = row.ingredients?.supermarket_category || "Dispensa";
-        const multiplier = recipeCount[row.recipe_id] || 1;
-        if (!totals[name]) totals[name] = { name, category, grams: 0 };
-        totals[name].grams += row.grams * multiplier;
-      });
-
-      setItems(Object.values(totals));
+      setItems(buildShoppingItems(plan,links));
       setLoading(false);
     })();
     return () => {
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.user?.id]);
+  }, [session?.user?.id, dates]);
 
   const toggle = (name) => setChecked((prev) => ({ ...prev, [name]: !prev[name] }));
   const clearSelection = () => setChecked({});
@@ -131,12 +114,12 @@ export default function Spesa() {
   }, [grouped]);
 
   const totalCount = items?.length ?? 0;
-  const missingCount = items?.filter((i) => checked[i.name]).length ?? 0;
+  const missingCount = items?.filter((i) => checked[i.key]).length ?? 0;
 
   const groupedMissing = useMemo(() => {
     const g = {};
     orderedCategories.forEach((category) => {
-      const list = (grouped[category] || []).filter((item) => checked[item.name]);
+      const list = (grouped[category] || []).filter((item) => checked[item.key]);
       if (list.length > 0) g[category] = list;
     });
     return g;
@@ -170,6 +153,7 @@ export default function Spesa() {
         <p className="mt-2 text-white/70">
           Dal menù della settimana: {formatShortDate(dates[0])} — {formatShortDate(dates[6])}
         </p>
+        <div className="flex flex-wrap gap-2 mt-3"><button className="bg-white/20 text-white px-3 py-2 rounded-xl" onClick={()=>changeWeek(-1)}>‹ Precedente</button><button className="bg-white/20 text-white px-3 py-2 rounded-xl" onClick={()=>changeWeek(1)}>Successiva ›</button></div>
         {totalCount > 0 && (
           <p className="mt-1 text-sm text-white/60">
             Seleziona ciò che ti manca — solo quello verrà condiviso.
@@ -247,21 +231,21 @@ export default function Spesa() {
               <div className={`${GLASS} rounded-[28px] divide-y divide-white/15`}>
                 {grouped[category].map((item) => (
                   <label
-                    key={item.name}
+                    key={item.key}
                     className="flex items-center justify-between p-4 cursor-pointer transition hover:bg-white/10"
                   >
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
-                        checked={!!checked[item.name]}
-                        onChange={() => toggle(item.name)}
+                        checked={!!checked[item.key]}
+                        onChange={() => toggle(item.key)}
                         className="w-5 h-5"
                       />
-                      <span className={checked[item.name] ? "text-white font-semibold" : "text-white/50"}>
+                      <span className={checked[item.key] ? "text-white font-semibold" : "text-white/50"}>
                         {item.name}
                       </span>
                     </div>
-                    <span className="font-mono-num text-sm text-white/70">{formatQty(item.grams)}</span>
+                    <span className="font-mono-num text-sm text-white/70">{formatAmount(item.quantity,item.unit)}</span>
                   </label>
                 ))}
               </div>

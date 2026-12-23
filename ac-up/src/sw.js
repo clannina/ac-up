@@ -34,3 +34,24 @@ self.addEventListener("notificationclick", (event) => {
     })
   );
 });
+
+// Ricezione della condivisione Android. Il contenuto rimane nel browser:
+// il POST non viene inoltrato in rete, e il frammento non entra nei log HTTP.
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "POST" || url.origin !== self.location.origin || url.pathname !== "/ricette/condividi") return;
+  event.respondWith((async () => {
+    const target = new URL("/ricette/importa", self.location.origin);
+    try {
+      const form = await request.formData();
+      const params = new URLSearchParams();
+      for (const [key, limit] of [["title", 200], ["url", 2000], ["text", 8000]]) {
+        const value = form.get(key);
+        if (typeof value === "string") params.set(key, value.slice(0, limit));
+      }
+      target.hash = params.toString();
+    } catch { target.hash = "errore=1"; }
+    return Response.redirect(target.href, 303);
+  })());
+});

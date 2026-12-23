@@ -12,7 +12,7 @@ import { PROPRIETARIO_ID } from "./lib/ownership.js";
 export default function AuthGate() {
   const { session, authError } = useAuth();
   const location = useLocation();
-  const isAcUp = location.pathname === "/ac-up" || ["/menu", "/ricette", "/spesa", "/salute", "/profilo"].includes(location.pathname);
+  const isAcUp = location.pathname === "/ac-up" || ["/menu", "/ricette", "/ricette/importa", "/spesa", "/salute", "/profilo"].includes(location.pathname);
   const isAcHome = location.pathname.startsWith("/ac-home");
   const isAcPepe = location.pathname.startsWith("/ac-pepe");
   // "Soldi in coppia" è l'unica pagina di AC Home condivisa con Vanna.
