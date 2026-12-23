@@ -4,7 +4,7 @@ import { T, GLASS } from "../lib/theme";
 import { Page, SectionTitle, PrimaryButton } from "../components/ui";
 import { useAuth } from "../lib/AuthContext";
 import { supabase } from "../supabaseClient";
-import { nextWeekDates, toISODate, formatShortDate } from "../lib/week";
+import { nextWeekDates, toISODate, formatShortDate, readWeekOffset, rememberWeekOffset } from "../lib/week";
 
 const SLOTS = [
   { key: "Colazione", time: "07:30", groups: ["colazioni"] },
@@ -74,7 +74,7 @@ function generateWeek(byGroup, dates) {
   });
 }
 
-function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, dailyTotalTarget }) {
+function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, onPick }) {
   const total = day.meals.reduce((sum, m) => sum + (m.recipe?.kcal ?? 0), 0);
 
   return (
@@ -102,7 +102,7 @@ function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, dailyTotalTarget }
             >
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-white/60">{m.slot} · {m.time}</p>
-                <p className="text-sm font-medium text-white">{m.recipe?.name ?? "—"}</p>
+                <select aria-label={"Seleziona ricetta per " + m.slot} className="mt-1 max-w-full w-full rounded-lg bg-white text-slate-800 p-2 text-sm" value={m.recipe?.id ?? ""} onChange={(e) => onPick(day.dayIndex, m.slot, e.target.value)}><option value="" disabled>Scegli una ricetta</option>{Object.values(byGroup || {}).flat().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
               </div>
               <div className="flex items-center gap-2 shrink-0 ml-3">
                 <span className="font-mono-num text-xs text-white/80">{m.recipe?.kcal ?? "—"} kcal</span>
@@ -124,7 +124,9 @@ function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, dailyTotalTarget }
 
 export default function Menu() {
   const { session } = useAuth();
-  const dates = useMemo(() => nextWeekDates(), []);
+  const [weekOffset, setWeekOffset] = useState(readWeekOffset);
+  const dates = useMemo(() => nextWeekDates(weekOffset), [weekOffset]);
+  const changeWeek = (delta) => { const n = Math.max(-52, Math.min(52, weekOffset + delta)); if (n === weekOffset) return; if (dirty && !window.confirm('Cambiare settimana? Le modifiche non salvate andranno perse.')) return; rememberWeekOffset(n); setWeek(null); setLoading(true); setError(null); setSaved(false); setDirty(false); setWeekOffset(n); };
 
   const [byGroup, setByGroup] = useState(null);
   const [week, setWeek] = useState(null); // null = non ancora generato/caricato
@@ -133,6 +135,7 @@ export default function Menu() {
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [dirty, setDirty] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -162,13 +165,15 @@ export default function Menu() {
       if (session?.user?.id) {
         const startISO = toISODate(dates[0]);
         const endISO = toISODate(dates[6]);
-        const { data: plan } = await supabase
+        const { data: plan, error: planError } = await supabase
           .from("meal_plan")
           .select("meal_date, meal_type, recipes(*)")
           .eq("profile_id", session.user.id)
           .gte("meal_date", startISO)
           .lte("meal_date", endISO);
 
+        if (!active) return;
+        if (planError) { setError(planError.message); setLoading(false); return; }
         if (plan && plan.length > 0) {
           const byDate = {};
           plan.forEach((row) => {
@@ -194,13 +199,13 @@ export default function Menu() {
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.user?.id]);
+  }, [session?.user?.id, dates]);
 
   const handleGenerate = () => {
     if (!byGroup) return;
     const generated = generateWeek(byGroup, dates).map((d, dayIndex) => ({ ...d, dayIndex }));
     setWeek(generated);
-    setSaved(false);
+    setSaved(false); setDirty(true);
   };
 
   const handleShuffle = (dayIndex, slotKey) => {
@@ -216,11 +221,14 @@ export default function Menu() {
           : { ...d, meals: d.meals.map((m) => (m.slot === slotKey ? { ...m, recipe } : m)) }
       );
     });
-    setSaved(false);
+    setSaved(false); setDirty(true);
   };
+  const handlePick = (dayIndex, slot, id) => { const recipe = Object.values(byGroup || {}).flat().find(r => String(r.id) === id); if (!recipe) return; setWeek(prev => prev.map(d => d.dayIndex !== dayIndex ? d : {...d, meals: d.meals.map(m => m.slot === slot ? {...m, recipe} : m)})); setSaved(false); setDirty(true); };
+  const createEmpty = () => { setWeek(dates.map((date, dayIndex) => ({date,dayIndex,meals:SLOTS.map(slot=>({slot:slot.key,time:slot.time,recipe:null}))}))); setDirty(true); };
 
   const saveWeek = async () => {
     if (!supabase || !session?.user?.id || !week) return;
+    if (!week.some(d=>d.meals.some(m=>m.recipe))) { window.alert('Seleziona almeno una ricetta.'); return; }
     setSaving(true);
 
     const rows = week.flatMap((day) =>
@@ -240,9 +248,9 @@ export default function Menu() {
 
     setSaving(false);
     if (!error) {
-      setSaved(true);
+      setSaved(true); setDirty(false);
       setTimeout(() => setSaved(false), 3000);
-    }
+    } else { window.alert('Salvataggio non riuscito: ' + error.message); }
   };
 
   const weekTotal = week?.reduce((sum, d) => sum + d.meals.reduce((s, m) => s + (m.recipe?.kcal ?? 0), 0), 0);
@@ -255,16 +263,17 @@ export default function Menu() {
           <p className="mt-2 text-white/70">
             {formatShortDate(dates[0])} — {formatShortDate(dates[6])}
           </p>
+          <div className="flex flex-wrap gap-2 mt-3"><button className="bg-white/20 text-white px-3 py-2 rounded-xl" disabled={saving} onClick={()=>changeWeek(-1)}>‹ Precedente</button><button className="bg-white/20 text-white px-3 py-2 rounded-xl" disabled={saving} onClick={()=>changeWeek(1)}>Successiva ›</button></div>
         </div>
         {week && (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {saved && (
               <span className="flex items-center gap-1.5 text-sm text-white">
                 <Check size={16} /> Salvato
               </span>
             )}
             <button
-              onClick={handleGenerate}
+              onClick={()=>{if(window.confirm('Rigenerare i pasti di questa settimana?'))handleGenerate();}}
               className={`${GLASS} px-4 py-2.5 rounded-xl text-white font-semibold text-sm transition hover:bg-white/25`}
             >
               Rigenera
@@ -294,6 +303,7 @@ export default function Menu() {
           <PrimaryButton onClick={handleGenerate} className="mx-auto">
             Genera il menù della settimana
           </PrimaryButton>
+          <button onClick={createEmpty} className="block mx-auto mt-3 text-white underline">Componi manualmente</button>
         </div>
       )}
 
@@ -311,6 +321,7 @@ export default function Menu() {
                 onToggle={() => setOpenDay(openDay === day.dayIndex ? -1 : day.dayIndex)}
                 onShuffle={handleShuffle}
                 byGroup={byGroup}
+                onPick={handlePick}
               />
             ))}
           </div>
