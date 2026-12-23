@@ -74,7 +74,8 @@ function generateWeek(byGroup, dates) {
   });
 }
 
-function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, onPick }) {
+function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, onPick, onPortions }) {
+  const complete = day.meals.every(m=>m.recipe?.kcal!=null&&!m.servings_override);
   const total = day.meals.reduce((sum, m) => sum + (m.recipe?.kcal ?? 0), 0);
 
   return (
@@ -86,7 +87,7 @@ function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, onPick }) {
         </div>
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1 font-mono-num text-sm text-white/80">
-            <Flame size={13} /> {total} kcal
+            <Flame size={13} /> {complete ? total+" kcal" : "— kcal"}
           </span>
           {isOpen ? <ChevronUp size={18} className="text-white" /> : <ChevronDown size={18} className="text-white" />}
         </div>
@@ -103,9 +104,10 @@ function DayCard({ day, isOpen, onToggle, onShuffle, byGroup, onPick }) {
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-white/60">{m.slot} · {m.time}</p>
                 <select aria-label={"Seleziona ricetta per " + m.slot} className="mt-1 max-w-full w-full rounded-lg bg-white text-slate-800 p-2 text-sm" value={m.recipe?.id ?? ""} onChange={(e) => onPick(day.dayIndex, m.slot, e.target.value)}><option value="" disabled>Scegli una ricetta</option>{Object.values(byGroup || {}).flat().slice().sort((a,b)=>a.name.localeCompare(b.name)).map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select>
+                {m.recipe && <label className="text-xs text-white/85 flex gap-2 items-center mt-2">Porzioni <input aria-label={"Porzioni "+m.slot} type="number" min="1" max="24" className="bg-white text-slate-800 rounded-lg p-1 w-16" value={m.servings_override ?? m.recipe.servings ?? 1} onChange={e=>onPortions(day.dayIndex,m.slot,e.target.value)}/></label>}
               </div>
               <div className="flex items-center gap-2 shrink-0 ml-3">
-                <span className="font-mono-num text-xs text-white/80">{m.recipe?.kcal ?? "—"} kcal</span>
+                <span className="font-mono-num text-xs text-white/80">{m.servings_override ? "—" : m.recipe?.kcal ?? "—"} kcal</span>
                 <button
                   onClick={() => onShuffle(day.dayIndex, m.slot)}
                   aria-label="Cambia questo pasto"
@@ -167,7 +169,7 @@ export default function Menu() {
         const endISO = toISODate(dates[6]);
         const { data: plan, error: planError } = await supabase
           .from("meal_plan")
-          .select("meal_date, meal_type, recipes(*)")
+          .select("meal_date, meal_type, servings_override, recipes(*)")
           .eq("profile_id", session.user.id)
           .gte("meal_date", startISO)
           .lte("meal_date", endISO);
@@ -178,7 +180,7 @@ export default function Menu() {
           const byDate = {};
           plan.forEach((row) => {
             byDate[row.meal_date] = byDate[row.meal_date] || {};
-            byDate[row.meal_date][row.meal_type] = row.recipes;
+            byDate[row.meal_date][row.meal_type] = row;
           });
           const loadedWeek = dates.map((date, dayIndex) => ({
             dayIndex,
@@ -186,7 +188,8 @@ export default function Menu() {
             meals: SLOTS.map((slot) => ({
               slot: slot.key,
               time: slot.time,
-              recipe: byDate[toISODate(date)]?.[slot.key] ?? null,
+              recipe: byDate[toISODate(date)]?.[slot.key]?.recipes ?? null,
+              servings_override: byDate[toISODate(date)]?.[slot.key]?.servings_override ?? null,
             })),
           }));
           setWeek(loadedWeek);
@@ -218,12 +221,13 @@ export default function Menu() {
       return prev.map((d) =>
         d.dayIndex !== dayIndex
           ? d
-          : { ...d, meals: d.meals.map((m) => (m.slot === slotKey ? { ...m, recipe } : m)) }
+          : { ...d, meals: d.meals.map((m) => (m.slot === slotKey ? { ...m, recipe, servings_override:null } : m)) }
       );
     });
     setSaved(false); setDirty(true);
   };
-  const handlePick = (dayIndex, slot, id) => { const recipe = Object.values(byGroup || {}).flat().find(r => String(r.id) === id); if (!recipe) return; setWeek(prev => prev.map(d => d.dayIndex !== dayIndex ? d : {...d, meals: d.meals.map(m => m.slot === slot ? {...m, recipe} : m)})); setSaved(false); setDirty(true); };
+  const handlePick = (dayIndex, slot, id) => { const recipe = Object.values(byGroup || {}).flat().find(r => String(r.id) === id); if (!recipe) return; setWeek(prev => prev.map(d => d.dayIndex !== dayIndex ? d : {...d, meals: d.meals.map(m => m.slot === slot ? {...m, recipe, servings_override:null} : m)})); setSaved(false); setDirty(true); };
+  const handlePortions=(dayIndex,slot,value)=>{const n=Math.max(1,Math.min(24,Math.round(Number(value))||1));setWeek(prev=>prev.map(d=>d.dayIndex!==dayIndex?d:{...d,meals:d.meals.map(m=>m.slot===slot?{...m,servings_override:n===m.recipe?.servings?null:n}:m)}));setDirty(true);setSaved(false);};
   const createEmpty = () => { setWeek(dates.map((date, dayIndex) => ({date,dayIndex,meals:SLOTS.map(slot=>({slot:slot.key,time:slot.time,recipe:null}))}))); setDirty(true); };
 
   const saveWeek = async () => {
@@ -239,6 +243,7 @@ export default function Menu() {
           meal_date: toISODate(day.date),
           meal_type: m.slot,
           recipe_id: m.recipe.id,
+          servings_override: m.servings_override ?? null,
         }))
     );
 
@@ -253,6 +258,7 @@ export default function Menu() {
     } else { window.alert('Salvataggio non riuscito: ' + error.message); }
   };
 
+  const completeWeek=week?.every(d=>d.meals.every(m=>m.recipe?.kcal!=null&&!m.servings_override));
   const weekTotal = week?.reduce((sum, d) => sum + d.meals.reduce((s, m) => s + (m.recipe?.kcal ?? 0), 0), 0);
 
   return (
@@ -310,7 +316,7 @@ export default function Menu() {
       {!loading && !error && week && (
         <>
           <p className="text-sm text-white/70 mb-4 font-mono-num">
-            Media giornaliera: {Math.round(weekTotal / 7)} kcal
+            {completeWeek ? `Media giornaliera: ${Math.round(weekTotal/7)} kcal` : "Valori nutrizionali non completi per i pasti selezionati."}
           </p>
           <div className="space-y-3">
             {week.map((day) => (
@@ -322,6 +328,7 @@ export default function Menu() {
                 onShuffle={handleShuffle}
                 byGroup={byGroup}
                 onPick={handlePick}
+                onPortions={handlePortions}
               />
             ))}
           </div>
