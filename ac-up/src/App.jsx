@@ -4,6 +4,7 @@ import AuthGate from "./AuthGate.jsx";
 import Home from "./pages/Home.jsx";
 import Menu from "./pages/Menu.jsx";
 import Ricette from "./pages/Ricette.jsx";
+import ImportaRicetta from "./pages/ImportaRicetta.jsx";
 import Spesa from "./pages/Spesa.jsx";
 import Salute from "./pages/Salute.jsx";
 import Profilo from "./pages/Profilo.jsx";
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="ac-up" element={<Home />} />
         <Route path="menu" element={<Menu />} />
         <Route path="ricette" element={<Ricette />} />
+        <Route path="ricette/importa" element={<ImportaRicetta />} />
         <Route path="spesa" element={<Spesa />} />
         <Route path="salute" element={<Salute />} />
         <Route path="profilo" element={<Profilo />} />

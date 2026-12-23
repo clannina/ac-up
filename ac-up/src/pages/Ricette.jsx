@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Search, Clock, ChevronDown, ChevronUp, Heart, CalendarPlus } from "lucide-react";
+import { Search, Clock, ChevronDown, ChevronUp, Heart, CalendarPlus, Plus } from "lucide-react";
 import { supabase } from "../supabaseClient";
 import { T, GLASS } from "../lib/theme";
 import { Page, SectionTitle } from "../components/ui";
+import { Link } from "react-router-dom";
 import { useAuth } from "../lib/AuthContext";
 import { toISODate, nextWeekDates, readWeekOffset } from "../lib/week";
 
@@ -174,6 +175,7 @@ export default function Ricette() {
       <div className="mb-8">
         <SectionTitle className="text-3xl">Ricette</SectionTitle>
         <p className="mt-2 text-white/70">Il tuo ricettario, da consultare e organizzare nel menù.</p>
+        <Link to="/ricette/importa" className="inline-flex items-center gap-2 mt-4 bg-white text-slate-800 rounded-xl px-4 py-3 font-semibold"><Plus size={20}/> Acquisisci ricetta</Link>
       </div>
 
       <div className="relative mb-5">
