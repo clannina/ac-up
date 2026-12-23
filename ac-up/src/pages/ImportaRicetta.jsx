@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Link2, Save, Trash2, ExternalLink, Pencil } from "lucide-react";
 import { Page, SectionTitle, PrimaryButton, GlassCard } from "../components/ui";
@@ -32,6 +32,9 @@ export default function ImportaRicetta() {
   const navigate = useNavigate();
   const storageKey = "sapora.importDrafts." + session.user.id;
   const [form,setForm] = useState(()=>readShare(location.hash));
+  const [pending,setPending]=useState(false);
+  const request=useRef(null);
+  useEffect(()=>()=>request.current?.abort(),[]);
   const [entries,setEntries] = useState([]);
   const [status,setStatus] = useState("");
   const [busy,setBusy] = useState(false);
@@ -44,7 +47,14 @@ export default function ImportaRicetta() {
   useEffect(()=>{
     if (!location.hash) return;
     if (new URLSearchParams(location.hash.slice(1)).has("errore")) setStatus("Condivisione non ricevuta. Incolla il link manualmente.");
-    else { setForm(readShare(location.hash)); setStatus("Condivisione ricevuta. Controlla e completa la ricetta."); }
+    else {
+      const draft=readShare(location.hash);
+      const parts=splitRecipeCaption(draft.caption);
+      setForm({...draft,...parts});
+      if(parts.ingredients||parts.steps)setStatus("Ho separato le sezioni condivise. Controllale prima di salvare.");
+      else if(draft.source)void importPost(draft);
+      else setStatus("Condivisione ricevuta. Completa la ricetta.");
+    }
     navigate({pathname:location.pathname},{replace:true});
   },[location.hash,location.pathname,navigate]);
   useEffect(()=>{
@@ -54,6 +64,30 @@ export default function ImportaRicetta() {
   },[location.search,session.user.id]);
   const extractCaption=()=>{const parts=splitRecipeCaption(form.caption);if(!parts.ingredients&&!parts.steps){setStatus("Non trovo sezioni Ingredienti o Procedimento nel testo. Inseriscile manualmente.");return;}if((form.ingredients||form.steps)&&!window.confirm("Sostituire le sezioni riconosciute?"))return;setForm(prev=>({...prev,ingredients:parts.ingredients||prev.ingredients,steps:parts.steps||prev.steps}));setStatus("Sezioni riconosciute: controlla quantità e passaggi prima di salvare.");};
   const change = (key,value)=>setForm(prev=>({...prev,[key]:value}));
+  async function importPost(draft){
+    request.current?.abort();
+    const controller=new AbortController();
+    request.current=controller;
+    setPending(true);
+    setStatus("Leggo la descrizione pubblica…");
+    try {
+      const result=await fetch("/api/import-social",{method:"POST",signal:controller.signal,
+        headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},
+        body:JSON.stringify({url:draft.source})});
+      if(!result.ok)throw Error();
+      const data=await result.json();
+      const parts=splitRecipeCaption(data.caption);
+      if(controller.signal.aborted)return;
+      if(!parts.ingredients&&!parts.steps)throw Error();
+      setForm(prev=>prev.source!==draft.source?prev:{...prev,
+        title:prev.title||data.title||"",
+        caption:prev.caption===draft.caption&&(!prev.caption||prev.caption.trim()===prev.source)?data.caption:prev.caption,
+        ingredients:prev.ingredients||parts.ingredients,steps:prev.steps||parts.steps});
+      setStatus("Controlla le sezioni trovate nella descrizione. Il post potrebbe essere abbreviato.");
+    } catch {
+      if(!controller.signal.aborted)setStatus("Non riesco a leggere la ricetta dal link. Incolla la descrizione e premi Estrai, oppure salva la bozza.");
+    } finally {if(!controller.signal.aborted)setPending(false);}
+  }
   const persist = (next)=>{
     try { localStorage.setItem(storageKey,JSON.stringify(next)); setEntries(next); return true; }
     catch { setStatus("Memoria locale non disponibile. Nessun dato salvato."); return false; }
@@ -96,7 +130,9 @@ export default function ImportaRicetta() {
     <GlassCard className="mb-6">
       <div className="flex items-center gap-2 mb-4 text-white"><Link2 size={20}/><h3 className="font-bold text-lg">Bozza personale</h3></div>
       <form className="space-y-4" onSubmit={submit}>
-        <label className="block"><span className={labelClass}>Fonte originale</span><input type="url" maxLength={2000} className={inputClass} value={form.source} placeholder="https://…" onChange={e=>change("source",e.target.value)}/></label>
+        <label className="block"><span className={labelClass}>Fonte originale</span><input type="url" maxLength={2000} className={inputClass} value={form.source} placeholder="https://…" onChange={e=>{request.current?.abort();setPending(false);change("source",e.target.value);}}/></label>
+        <button type="button" disabled={pending||busy||!cleanLink(form.source)} onClick={()=>importPost(form)} className="bg-white text-slate-800 font-semibold rounded-xl px-4 py-3 disabled:opacity-50">{pending?"Lettura in corso…":"Leggi da Facebook o Instagram"}</button>
+        {status && <p role="status" className="text-sm text-white">{status}</p>}
         <label className="block"><span className={labelClass}>Titolo</span><input maxLength={200} className={inputClass} value={form.title} onChange={e=>change("title",e.target.value)} placeholder="Nome della ricetta"/></label>
         <div className="grid grid-cols-2 gap-3"><label className="block"><span className={labelClass}>Porzioni originali</span><input type="number" min="1" max="24" className={inputClass} value={form.servings} onChange={e=>change("servings",e.target.value)}/></label><label className="block"><span className={labelClass}>Tempo (minuti)</span><input type="number" min="1" max="1440" className={inputClass} value={form.duration} onChange={e=>change("duration",e.target.value)}/></label></div>
         <label className="block"><span className={labelClass}>Raccolta</span><input maxLength={120} className={inputClass} value={form.collection} onChange={e=>change("collection",e.target.value)} placeholder="Es. Primi, dolci, da provare"/></label>
@@ -105,12 +141,12 @@ export default function ImportaRicetta() {
         <label className="block"><span className={labelClass}>Ingredienti</span><textarea rows={4} maxLength={8000} className={inputClass} value={form.ingredients} onChange={e=>change("ingredients",e.target.value)} placeholder="Una voce per riga, es. 150 g farina"/></label>
         {form.ingredients.trim() && <ul className="text-sm text-white/85 space-y-1">{parseIngredientLines(form.ingredients).map((i,n)=><li key={n}>{i.name} · {formatAmount(i.quantity,i.unit)}</li>)}</ul>}
         <label className="block"><span className={labelClass}>Procedimento</span><textarea rows={4} maxLength={12000} className={inputClass} value={form.steps} onChange={e=>change("steps",e.target.value)} placeholder="Un passaggio per riga"/></label>
-        <PrimaryButton type="button" disabled={busy} onClick={saveCloud} className="w-full flex items-center justify-center gap-2"><Save size={18}/>{busy?"Salvataggio…":form.cloudId?"Aggiorna ricetta privata":"Salva nel ricettario privato"}</PrimaryButton>
-        <button type="submit" disabled={busy} className="w-full flex items-center justify-center gap-2 rounded-xl bg-white/15 p-3 text-white font-semibold"><Save size={18}/> {form.id?"Aggiorna bozza locale":"Salva bozza locale"}</button>
+        <PrimaryButton type="button" disabled={busy||pending} onClick={saveCloud} className="w-full flex items-center justify-center gap-2"><Save size={18}/>{busy?"Salvataggio…":form.cloudId?"Aggiorna ricetta privata":"Salva nel ricettario privato"}</PrimaryButton>
+        <button type="submit" disabled={busy||pending} className="w-full flex items-center justify-center gap-2 rounded-xl bg-white/15 p-3 text-white font-semibold"><Save size={18}/> {form.id?"Aggiorna bozza locale":"Salva bozza locale"}</button>
         {form.id && <button type="button" className="text-white underline" onClick={()=>setForm({...EMPTY})}>Annulla modifica</button>}
       </form>
       {status && <p role="status" className="mt-4 text-white text-sm">{status}</p>}
-      <p className="mt-4 text-white/75 text-xs">La fonte e il testo vengono ricevuti senza analizzare automaticamente il post. Le ricette complete possono essere sincronizzate con il ricettario; le bozze rimangono sul dispositivo.</p>
+      <p className="mt-4 text-white/75 text-xs">La lettura usa la descrizione pubblica disponibile, senza trascrivere il video. Le ricette complete possono essere sincronizzate con il ricettario; le bozze rimangono sul dispositivo.</p>
     </GlassCard>
     <SectionTitle className="mb-3">Bozze salvate ({entries.length})</SectionTitle>
     <div className="space-y-3">{entries.map(entry=><GlassCard key={entry.id} className="text-white">
