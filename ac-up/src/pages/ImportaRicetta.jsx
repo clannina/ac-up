@@ -124,7 +124,7 @@ export default function ImportaRicetta() {
     if(persist(entries.filter(e=>e.id!==id))){if(form.id===id)setForm({...EMPTY});setStatus("Bozza eliminata.");}
   };
   return <Page maxWidth="max-w-3xl">
-    <Link to="/ricette" className="inline-flex items-center gap-2 text-white/90 mb-6"><ArrowLeft size={18}/> Ricettario</Link>
+    <Link to="/ricette" className="inline-flex items-center gap-2 text-white/90 mb-6"><ArrowLeft size={18}/> AC Sapora Ricettario</Link>
     <SectionTitle className="text-3xl">Acquisisci ricetta</SectionTitle>
     <p className="text-white/85 my-3">Condividi un link dal telefono oppure incolla qui il collegamento e il testo della ricetta.</p>
     <GlassCard className="mb-6">
