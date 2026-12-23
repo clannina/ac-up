@@ -5,7 +5,7 @@ import { T, GLASS } from "../lib/theme";
 import { Page, SectionTitle, PrimaryButton } from "../components/ui";
 import { useAuth } from "../lib/AuthContext";
 import { supabase } from "../supabaseClient";
-import { nextWeekDates, toISODate, formatShortDate } from "../lib/week";
+import { nextWeekDates, toISODate, formatShortDate, readWeekOffset, rememberWeekOffset } from "../lib/week";
 
 const CATEGORY_ORDER = ["Carne", "Pesce", "Ortofrutta", "Latticini", "Uova", "Panetteria", "Dispensa", "Condimenti"];
 
@@ -31,7 +31,9 @@ function buildShareText(orderedCategories, groupedMissing, dates) {
 
 export default function Spesa() {
   const { session } = useAuth();
-  const dates = useMemo(() => nextWeekDates(), []);
+  const [weekOffset,setWeekOffset] = useState(readWeekOffset);
+  const dates = useMemo(() => nextWeekDates(weekOffset), [weekOffset]);
+  const changeWeek = (delta) => { const n=Math.max(-52,Math.min(52, weekOffset+delta)); if(n===weekOffset)return; rememberWeekOffset(n); setLoading(true); setError(null); setItems(null); setChecked({}); setWeekOffset(n); };
 
   const [items, setItems] = useState(null); // null = ancora da caricare
   const [checked, setChecked] = useState({}); // spuntato = manca, va comprato
@@ -107,7 +109,7 @@ export default function Spesa() {
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.user?.id]);
+  }, [session?.user?.id, dates]);
 
   const toggle = (name) => setChecked((prev) => ({ ...prev, [name]: !prev[name] }));
   const clearSelection = () => setChecked({});
@@ -170,6 +172,7 @@ export default function Spesa() {
         <p className="mt-2 text-white/70">
           Dal menù della settimana: {formatShortDate(dates[0])} — {formatShortDate(dates[6])}
         </p>
+        <div className="flex flex-wrap gap-2 mt-3"><button className="bg-white/20 text-white px-3 py-2 rounded-xl" onClick={()=>changeWeek(-1)}>‹ Precedente</button><button className="bg-white/20 text-white px-3 py-2 rounded-xl" onClick={()=>changeWeek(1)}>Successiva ›</button></div>
         {totalCount > 0 && (
           <p className="mt-1 text-sm text-white/60">
             Seleziona ciò che ti manca — solo quello verrà condiviso.
